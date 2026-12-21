@@ -149,6 +149,25 @@ def main(argv: list[str]) -> int:
             row[cls] = round(float((s >= t).mean()), 4)
         summary["ablation"][f"without_{drop}"] = row
 
+    # The operating point is one choice on a trade curve. Report the curve so the
+    # choice can be argued with: each row re-sets the accept threshold to a stated
+    # BPCER target on this split's genuine presentations and reads the pooled
+    # attack accept rate at that threshold. It describes the trade; it is not how
+    # the threshold in the model was chosen, which happens on the calibration
+    # split by tools/calibrate.py.
+    attack_all = np.asarray(
+        [fused(r["verdict"]["checks"], model) for r in data if r["scenario"] != "bona_fide"]
+    )
+    trade = []
+    for target in (0.05, 0.10, 0.20, 0.40):
+        t = float(np.quantile(gen_scores, target))
+        trade.append({
+            "bpcer_target": target,
+            "threshold": round(t, 4),
+            "apcer_pooled": round(float((attack_all >= t).mean()), 4),
+        })
+    summary["trade_curve"] = trade
+
     lat = np.asarray([r["verdict"].get("latency_ms", 0) for r in data if r["verdict"].get("latency_ms")])
     if lat.size:
         summary["latency_ms"] = {
@@ -174,6 +193,11 @@ def main(argv: list[str]) -> int:
             f"| {cls} | {row['n']} | {row['apcer_at_operating_point']:.1%} | "
             f"[{row['apcer_ci95'][0]:.1%}, {row['apcer_ci95'][1]:.1%}] | {row['abstain_rate']:.1%} |"
         )
+    lines += ["", "## Trade curve (threshold re-set on this split)", "",
+              "| BPCER target | accept threshold | pooled attack accept rate |",
+              "| --- | --- | --- |"]
+    for row in summary["trade_curve"]:
+        lines.append(f"| {row['bpcer_target']:.0%} | {row['threshold']:.3f} | {row['apcer_pooled']:.1%} |")
     if "latency_ms" in summary:
         lines += ["", f"Decision latency: median {summary['latency_ms']['median']} ms, "
                       f"p95 {summary['latency_ms']['p95']} ms."]
