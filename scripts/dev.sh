@@ -26,6 +26,7 @@ up() {
       VOSK_MODEL_PATH="$ROOT/vendor/vosk-model-small-en-us-0.15" \
       ARTIFACT_MODEL="$ROOT/verifier/models/artifact_lr.json" \
       FUSION_MODEL="$ROOT/verifier/models/fusion.json" \
+      RECAPTURE_MODEL="$ROOT/verifier/models/recapture_lr.json" \
       ALLOWED_ORIGINS="http://127.0.0.1:${CHALLENGE_ADDR##*:}" \
       "$ROOT/.venv/bin/python" -m uvicorn app:app --host 127.0.0.1 --port "${VERIFIER_ADDR##*:}" \
       > "$ROOT/logs/verifier.log" 2>&1 & )

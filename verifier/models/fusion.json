@@ -3,18 +3,20 @@
   "challenge_response",
   "av_agreement",
   "attestation",
-  "artifact"
+  "artifact",
+  "recapture"
  ],
  "weights": [
-  0.07604625202195951,
+  0.41102815239089385,
   0.0,
+  0.5781964788902193,
   0.0,
-  0.405904712994586
+  0.22011513834510535
  ],
- "bias": -1.2224077461617018,
- "t_accept": 0.175,
- "t_reject": 0.0606,
- "n_genuine": 14,
- "n_attack": 45,
+ "bias": -3.1209612372598277,
+ "t_accept": 0.1621,
+ "t_reject": 0.0447,
+ "n_genuine": 7,
+ "n_attack": 25,
  "calibration_split": "calib"
 }

@@ -89,13 +89,13 @@ def main(argv: list[str] | None = None) -> int:
                 row = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            done_keys.add((row["scenario"], row["clip"]))
+            done_keys.add((row["scenario"], row["clip"], row.get("donor", "")))
 
     client = HarnessClient()
     started = time.time()
     ran = 0
     for job in jobs:
-        key = (job["scenario"], str(job["clip"]))
+        key = (job["scenario"], str(job["clip"]), str(job.get("donor", "")))
         if key in done_keys:
             continue
         if ran >= args.max_runs or time.time() - started > args.budget_seconds:
@@ -107,6 +107,7 @@ def main(argv: list[str] | None = None) -> int:
                       "verdict": {"error": f"{type(exc).__name__}: {exc}"}, "browser_errors": []}
         record["split"] = args.split
         record["fake_media"] = bool(job.get("is_fake_media", False))
+        record["donor"] = str(job.get("donor", ""))
         record["ts"] = int(time.time())
         with out_path.open("a") as fh:
             fh.write(json.dumps(record) + "\n")
