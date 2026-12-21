@@ -1,0 +1,10 @@
+cryptography==51.0.1
+fastapi==0.162.5
+httpx==0.29.0
+numpy==2.2.6
+pydantic==2.14.4
+python-multipart==0.0.32
+soundfile==0.14.0
+uvicorn==0.54.0
+vosk==0.3.45
+opencv-python-headless==4.10.0.84

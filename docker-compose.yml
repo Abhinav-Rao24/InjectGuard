@@ -1,0 +1,57 @@
+# Deployment path for the full stack.
+#
+# NOT EXECUTED on the build machine: there is no Docker daemon there, so this file
+# is written and reviewed but unproven. Treat it as a starting point, not as a
+# tested deployment.
+#
+#   docker compose build && docker compose up
+#   open http://localhost:8090
+services:
+  challenge:
+    build:
+      context: .
+      dockerfile: challenge-service/Dockerfile
+    environment:
+      LISTEN_ADDR: ":8090"
+      CHALLENGE_MODE: "digits"
+      CHALLENGE_TTL_SECONDS: "60"
+      ORIGIN_ALLOWLIST: "http://localhost:8090,http://127.0.0.1:8090"
+      VERIFIER_TOKEN: "${VERIFIER_TOKEN:?set a shared service token}"
+      STATE_DIR: "/data"
+    volumes:
+      - challenge-state:/data
+    ports:
+      - "8090:8090"
+    healthcheck:
+      test: ["CMD", "/app/challenge-service", "-h"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  verifier:
+    build:
+      context: .
+      dockerfile: verifier/Dockerfile
+    environment:
+      CHALLENGE_BASE: "http://challenge:8090"
+      VERIFIER_TOKEN: "${VERIFIER_TOKEN:?set a shared service token}"
+      ALLOWED_ORIGINS: "http://localhost:8090"
+      VOSK_MODEL_PATH: "/models/vosk-model-small-en-us-0.15"
+      ARTIFACT_MODEL: "/models/artifact_lr.json"
+      FUSION_MODEL: "/models/fusion.json"
+      FRAME_FPS: "12"
+    volumes:
+      - ./vendor/vosk-model-small-en-us-0.15:/models/vosk-model-small-en-us-0.15:ro
+      - ./verifier/models:/models:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      - challenge
+
+  # The challenge service serves the built client, so there is no separate web
+  # container. Postgres is deliberately absent: the audit log is SQLite in the
+  # service container, and moving it to Postgres is a documented next step, not a
+  # claim this repository makes.
+
+volumes:
+  challenge-state:
