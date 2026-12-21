@@ -41,7 +41,7 @@ def fake_clips(generator: str) -> list[Path]:
 
 def plan(split: str, limit: int | None, classes: list[str], seed: int = 11) -> list[dict]:
     splits = load_splits()
-    reals = [ROOT / "media" / "real" / name for name in splits[split]["real"]]
+    reals = [ROOT / "media" / "real" / name for name in splits[split]]
     if limit:
         reals = reals[:limit]
     rng = random.Random(seed)
