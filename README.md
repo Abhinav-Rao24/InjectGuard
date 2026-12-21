@@ -307,7 +307,8 @@ download commands are in `docs/reproduce.md`.
 ## Reproduce
 
 ```bash
-# 1. services (no Docker needed)
+# 1. services (no Docker needed; the Go binary is built from source)
+(cd challenge-service && go build -o ../bin/challenge-service .)
 scripts/dev.sh restart          # challenge service on :8090, verifier on :8000
 
 # 2. one scenario end to end
