@@ -27,13 +27,11 @@ def test_lcs_ratio_is_one_for_identical_and_zero_for_disjoint():
 
 
 def test_abstain_band_is_reachable_and_ordered():
-    checks = {
-        "challenge_response": _check("challenge_response", 0.75, True),
-        "av_agreement": _check("av_agreement", 0.55, True),
-        "attestation": _check("attestation", 0.6, False),
-        "artifact": _check("artifact", 0.45, False),
-        "recapture": _check("recapture", 0.55, False),
-    }
+    # Built from CHECK_ORDER so a check added to or removed from the fused score
+    # cannot leave a test passing on a dictionary the system would never build.
+    scores = {"challenge_response": 0.75, "av_agreement": 0.55, "attestation": 0.6,
+              "artifact": 0.45, "recapture": 0.55, "boundary": 0.5}
+    checks = {name: _check(name, scores[name], scores[name] > 0.6) for name in fusion.CHECK_ORDER}
     out = fusion.fuse(checks, None)
     assert out["t_reject"] < out["t_accept"]
     assert out["decision"] in {"accept", "retry", "reject"}
@@ -41,25 +39,17 @@ def test_abstain_band_is_reachable_and_ordered():
 
 
 def test_weak_evidence_abstains_instead_of_accepting():
-    checks = {
-        "challenge_response": _check("challenge_response", 0.6, True),
-        "av_agreement": _check("av_agreement", 0.45, True),
-        "attestation": _check("attestation", 0.5, False),
-        "artifact": _check("artifact", 0.5, True),
-        "recapture": _check("recapture", 0.5, True),
-    }
+    scores = {"challenge_response": 0.6, "av_agreement": 0.45, "attestation": 0.5,
+              "artifact": 0.5, "recapture": 0.5, "boundary": 0.5}
+    checks = {name: _check(name, scores[name], scores[name] > 0.55) for name in fusion.CHECK_ORDER}
     out = fusion.fuse(checks, None)
     assert out["decision"] != "accept", out
 
 
 def test_all_checks_strong_accepts():
-    checks = {
-        "challenge_response": _check("challenge_response", 0.99, True),
-        "av_agreement": _check("av_agreement", 0.9, True),
-        "attestation": _check("attestation", 0.95, True),
-        "artifact": _check("artifact", 0.9, True),
-        "recapture": _check("recapture", 0.9, True),
-    }
+    scores = {"challenge_response": 0.99, "av_agreement": 0.9, "attestation": 0.95,
+              "artifact": 0.9, "recapture": 0.9, "boundary": 0.9}
+    checks = {name: _check(name, scores[name], True) for name in fusion.CHECK_ORDER}
     out = fusion.fuse(checks, None)
     assert out["decision"] == "accept", out
 

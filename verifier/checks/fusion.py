@@ -13,8 +13,14 @@ import json
 import math
 from pathlib import Path
 
+# The checks that carry weight in the fused score, in the order the weight vector
+# is stored. Compression history is deliberately absent: on the calibration split
+# its distributions overlap completely (a re-encoded capture and a genuine one
+# read the same), so it would contribute noise. It is still computed and returned
+# as a diagnostic; see the README section on the open re-encode class.
 CHECK_ORDER = ["challenge_response", "av_agreement", "attestation", "artifact",
-               "recapture", "boundary", "compression"]
+               "recapture", "boundary"]
+DIAGNOSTIC_CHECKS = ["compression"]
 
 
 def _clip(p: float, lo: float = 0.02, hi: float = 0.98) -> float:

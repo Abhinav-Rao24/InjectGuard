@@ -119,6 +119,9 @@ async def verify(metadata: str = Form(...), media: UploadFile = File(...)) -> di
                 checks["recapture"] = recapture.run(frames, CONFIG.recapture_model)
                 checks["boundary"] = boundary.run(frames, CONFIG.boundary_model)
                 checks["compression"] = compression.run(frames, CONFIG.compression_model)
+                # Computed and reported, but not scored in fusion: see
+                # verifier/checks/fusion.py CHECK_ORDER.
+                checks["compression"]["diagnostic"] = True
                 checks["attestation"] = attestation.run(meta)
                 checks["media"] = {
                     "duration_s": round(duration_seconds(info), 2),

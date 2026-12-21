@@ -5,7 +5,7 @@
 # so only two services are required.
 services:
   - type: web
-    name: facify-challenge
+    name: injectguard-challenge
     runtime: docker
     dockerfilePath: ./challenge-service/Dockerfile
     dockerContext: .
@@ -18,7 +18,7 @@ services:
       - key: CHALLENGE_TTL_SECONDS
         value: "60"
       - key: ORIGIN_ALLOWLIST
-        value: https://facify-challenge.onrender.com,https://abhinav-rao24.github.io
+        value: https://injectguard-challenge.onrender.com,https://abhinav-rao24.github.io
       - key: VERIFIER_TOKEN
         generateValue: true
       - key: STATE_DIR
@@ -29,21 +29,21 @@ services:
       sizeGB: 1
 
   - type: web
-    name: facify-verifier
+    name: injectguard-verifier
     runtime: docker
     dockerfilePath: ./verifier/Dockerfile
     dockerContext: .
     plan: standard
     envVars:
       - key: CHALLENGE_BASE
-        value: https://facify-challenge.onrender.com
+        value: https://injectguard-challenge.onrender.com
       - key: VERIFIER_TOKEN
         fromService:
           type: web
-          name: facify-challenge
+          name: injectguard-challenge
           envVarKey: VERIFIER_TOKEN
       - key: ALLOWED_ORIGINS
-        value: https://facify-challenge.onrender.com,https://abhinav-rao24.github.io
+        value: https://injectguard-challenge.onrender.com,https://abhinav-rao24.github.io
       - key: VOSK_MODEL_PATH
         value: /models/vosk-model-small-en-us-0.15
       - key: ARTIFACT_MODEL

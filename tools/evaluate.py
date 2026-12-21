@@ -23,7 +23,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 CHECKS = ["challenge_response", "av_agreement", "attestation", "artifact",
-          "recapture", "boundary", "compression"]
+          "recapture", "boundary"]
+BPCER_TARGET = 0.10
 
 
 def logit(p: float) -> float:
@@ -138,7 +139,9 @@ def main(argv: list[str]) -> int:
 
     for drop in CHECKS:
         g = np.asarray([fused(r["verdict"]["checks"], model, drop=drop) for r in genuine_rows])
-        t = float(np.quantile(g, 0.01))
+        # Same BPCER target as the operating point, read off the same split, so a
+        # dropped check is judged on the rule the system actually runs.
+        t = float(np.quantile(g, BPCER_TARGET))
         row = {"bpcer_at_same_rule": round(float((g < t).mean()), 4)}
         for cls in classes:
             rows = [r for r in data if r["scenario"] == cls]
@@ -174,7 +177,7 @@ def main(argv: list[str]) -> int:
     if "latency_ms" in summary:
         lines += ["", f"Decision latency: median {summary['latency_ms']['median']} ms, "
                       f"p95 {summary['latency_ms']['p95']} ms."]
-    lines += ["", "## Ablation (fusion with one check removed, threshold re-set to 1% BPCER)", "",
+    lines += ["", "## Ablation (fusion with one check removed, threshold re-set to 10% BPCER)", "",
               "| removed check | " + " | ".join(classes) + " |",
               "| --- | " + " | ".join("---" for _ in classes) + " |"]
     for name, row in summary["ablation"].items():

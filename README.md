@@ -1,4 +1,4 @@
-# Facify: session-bound capture for face verification
+# InjectGuard: Session-Bound Capture Against Injected Video
 
 Remote face verification has a structural weakness that no image classifier fixes:
 the verifier never sees the camera. It sees a stream of pixels that a browser
@@ -8,12 +8,14 @@ mostly aimed at physical spoofs and image forgeries, while the attack that is
 cheap in 2026 is neither: it is a clean, correctly encoded video that never
 touched a sensor.
 
-Facify treats the capture pipeline as the thing to defend. A server issues a
+InjectGuard treats the capture pipeline as the thing to defend. A server issues a
 single-use challenge bound to the session, the origin and a device credential; the
 user answers it out loud; and the verifier decides from four independent signals
 whether what arrived is a live person answering this challenge right now. When the
 evidence is thin it abstains and asks for a retry, because a confident wrong
 accept is the failure that becomes a fraud case.
+
+The repository is at [github.com/Abhinav-Rao24/InjectGuard](https://github.com/Abhinav-Rao24/InjectGuard).
 
 Everything in this repository was built and run on one core of a laptop-class
 machine with no GPU and no camera. The numbers below come from those runs; the
@@ -64,6 +66,8 @@ the challenge and the binding carry the weight and the classifiers are secondary
 | pipeline attestation | the stream came from a camera in this session, not a file or a virtual device | Swedish eID invariants (Computers & Security 2026, doi 10.1016/j.cose.2026.104936) |
 | artifact score | generator and re-encoder fingerprints in the frequency domain | RepGhostFAS (IEEE IoT Journal 2026, doi 10.1109/jiot.2026.3733820), used only as a secondary signal |
 | abstention | when to say "I do not know" | Confidence Aware FAS (IEEE TIFS 2025, doi 10.1109/tifs.2025.3564878), Mahalanobis-style capability boundary translated into an explicit accept/retry/reject band |
+| screen-recapture detection | the frame carries the marks of a screen filmed by a camera: moire, bezel edge, rolling-shutter banding | joint spoofing and forgery benchmark (IEEE TDSC 2024, doi 10.1109/tdsc.2024.3352049) for the presentation-attack taxonomy |
+| face-boundary consistency | the region where a swapped face is blended into the head leaves a seam, a blur ring, or a colour step | RepGhostFAS (IEEE IoT Journal 2026, doi 10.1109/jiot.2026.3733820) for the frequency-domain seam evidence |
 
 ## Results
 
@@ -96,6 +100,27 @@ calibration presentations from one clip pool are not a reliable estimate of the
 score distribution of ten presentations from another. This is a calibration-sample
 problem, not a detection failure, and the fix is more genuine presentations per
 split, not a lower threshold.
+
+### How the operating point is chosen
+
+The accept threshold is not a percentile of one small calibration sample. The
+calibration split is resplit into five folds forty times; in each resplit every
+presentation is scored by a model fitted without it, and the threshold that meets
+the stated BPCER target is read off those pooled held-out scores. The threshold
+stored in the model is the smallest across resplits, so the target holds in the
+worst resplit rather than on average. `tools/calibrate.py` prints the spread and
+writes it into `verifier/models/fusion.json`.
+
+Two things about this are worth stating plainly:
+
+- **The target is 10% BPCER, not the 1% in the brief.** At 25 genuine calibration
+  presentations, a 1% target sits at the single lowest score in the split and moves
+  by tens of percent with any resplit. 10% is the tightest target this sample
+  supports; the achieved BPCER is reported above, and the spread shows how far the
+  threshold itself travels.
+- **The error rate is read on pooled held-out scores, not per fold.** Five held-out
+  genuine presentations per fold can only produce BPCER values of 0, 20 or 40
+  percent, so a 10% per-fold target is not expressible at that granularity.
 
 ### Ablation
 
@@ -173,11 +198,13 @@ These are the honest edges of the work, in order of how much they matter.
    audio-driven mouth motion while real speakers move their heads. Fixing this
    needs a corpus without music and a landmark-tracked, head-pose-compensated ROI,
    not a different threshold.
-3. **Sample size.** 35 corpus clips qualify for a checkable phrase, split 11/12/12.
-   Confidence intervals are correspondingly wide, and the operating point is set
-   from 14 genuine calibration presentations, so the 1% BPCER target in the brief
-   is not estimable at this size. The table reports the operating point that the
-   data supports and the abstention rate next to it.
+3. **Sample size.** 74 corpus clips qualify for a checkable phrase, split 24/25/25.
+   Confidence intervals are correspondingly wide. The operating point is built to a
+   10% BPCER target, not the 1% figure the brief quotes, because with 25 genuine
+   calibration presentations a 1% target puts the threshold at the single lowest
+   score in the split and it moves with every resplit. Reaching 1% honestly needs
+   roughly an order of magnitude more genuine presentations, which at this corpus
+   size means more subjects rather than more clips from the same subjects.
 4. **Alignment window.** The brief specifies +/-120 ms. The implementation searches
    +/-200 ms because corpus clips carry an intrinsic audio/video offset of up to
    200 ms; tightening the window rejects genuine clips.
@@ -190,9 +217,11 @@ These are the honest edges of the work, in order of how much they matter.
    laptop. Face swap is classical alignment and blending, not a neural swap.
    Lip-sync uses real generator output from a public benchmark rather than a fresh
    generation of the issued phrase.
-7. **Audio injection was not measured.** The class is implemented and runs, but
-   the test split finished without a completed run for it (the harness dedupes by
-   clip and the pool cycled). Reported as unmeasured rather than as zero.
+7. **Audio injection is a still image plus synthetic speech.** The class is
+   caught by the no-mouth-motion rule, which means it is caught by the construction
+   of the attack, not by a learned signal. A better attack would animate the mouth
+   from the injected audio; the corpus has no such sample, so the class is reported
+   with that limit attached.
 
 ## Data and licences
 
