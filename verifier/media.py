@@ -41,7 +41,7 @@ def extract_audio(video: Path, out_wav: Path, sample_rate: int = 16000) -> Path:
     return out_wav
 
 
-def extract_frames(video: Path, out_dir: Path, fps: float = 25.0, size: tuple[int, int] = (320, 240)) -> list[Path]:
+def extract_frames(video: Path, out_dir: Path, fps: float = 25.0, size: tuple[int, int] = (256, 256)) -> list[Path]:
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
