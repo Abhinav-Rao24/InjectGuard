@@ -16,7 +16,7 @@ class Config:
     allowed_origins: tuple[str, ...] = field(
         default_factory=lambda: tuple(
             o.strip()
-            for o in _env("ALLOWED_ORIGINS", "http://localhost:8080,http://127.0.0.1:8080").split(",")
+            for o in _env("ALLOWED_ORIGINS", "http://localhost:8090,http://127.0.0.1:8090").split(",")
             if o.strip()
         )
     )
@@ -24,7 +24,7 @@ class Config:
     artifact_model: str = field(default_factory=lambda: _env("ARTIFACT_MODEL", "verifier/models/artifact_lr.json"))
     fusion_model: str = field(default_factory=lambda: _env("FUSION_MODEL", "verifier/models/fusion.json"))
     work_dir: str = field(default_factory=lambda: _env("VERIFIER_WORK_DIR", "/tmp/sbc-verify"))
-    frame_fps: float = field(default_factory=lambda: float(_env("FRAME_FPS", "25")))
+    frame_fps: float = field(default_factory=lambda: float(_env("FRAME_FPS", "15")))
     # Fixed decision thresholds used when no calibration file exists. They are
     # deliberately conservative: an unclear presentation is a retry, not an accept.
     default_t_accept: float = 0.80

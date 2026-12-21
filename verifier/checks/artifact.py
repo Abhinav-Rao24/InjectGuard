@@ -50,7 +50,7 @@ def frame_features(path: Path) -> dict:
 
 
 def video_features(frames: list[Path]) -> dict:
-    rows = [frame_features(p) for p in frames]
+    rows = [frame_features(p) for p in frames[::2]]
     out = {k: float(np.mean([r[k] for r in rows])) for k in FEATURES}
     # Temporal noise: mean absolute difference between consecutive frames in
     # flat regions, which re-encoders and generators tend to smooth.

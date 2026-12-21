@@ -114,7 +114,10 @@ def _zn(x: np.ndarray) -> np.ndarray:
     return (x - x.mean()) / s if s > 1e-9 else np.zeros_like(x)
 
 
-def run(frames: list[Path], wav_path: Path, fps: float, max_lag_frames: int = 5) -> dict:
+def run(frames: list[Path], wav_path: Path, fps: float, max_lag_frames: int | None = None) -> dict:
+    if max_lag_frames is None:
+        # +-200 ms, expressed in frames of whatever rate the analysis runs at.
+        max_lag_frames = max(2, round(0.2 * fps))
     motion, faces_found, boxes = _mouth_series(frames)
     env = _envelope(wav_path, len(motion), fps)
     n = min(len(motion), len(env))

@@ -67,10 +67,23 @@ async function loopback(stream: MediaStream): Promise<WebRtcReport> {
   const deadline = Date.now() + 4000;
   while (Date.now() < deadline && pc1.connectionState !== 'connected') await sleep(50);
 
-  const stats = await pc1.getStats();
+  // Wait until media has actually flowed: a stats snapshot taken immediately
+  // after connection reports zero frames and would look like a broken pipeline.
   let inboundAudio: Record<string, unknown> = {};
   let inboundVideo: Record<string, unknown> = {};
   let dtlsState = '';
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const snap = await pc1.getStats();
+    snap.forEach((r) => {
+      const row = r as unknown as Record<string, unknown>;
+      if (r.type === 'inbound-rtp' && row.kind === 'video') inboundVideo = row;
+      if (r.type === 'inbound-rtp' && row.kind === 'audio') inboundAudio = row;
+      if (r.type === 'transport') dtlsState = String(row.dtlsState ?? '');
+    });
+    if (Number(inboundVideo.framesReceived ?? 0) > 0) break;
+    await sleep(100);
+  }
+  const stats = await pc1.getStats();
   stats.forEach((r) => {
     if (r.type === 'inbound-rtp') {
       const row = r as unknown as Record<string, unknown>;
