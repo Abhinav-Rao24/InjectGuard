@@ -95,11 +95,11 @@ def run(frames: list[Path], model_path: str) -> dict:
     w = np.asarray(model["weights"], dtype=float)
     x = np.asarray([feats.get(n, 0.0) for n in names], dtype=float)
     z = float(((x - mean) / std) @ w + model["bias"])
-    p_fake = _sigmoid(z)
+    p_fake = float(_sigmoid(z))
     threshold = float(model.get("threshold", 0.5))
     return {
         "name": "artifact",
-        "passed": p_fake < threshold,
+        "passed": bool(p_fake < threshold),
         "score": round(1.0 - p_fake, 4),
         "p_fake": round(p_fake, 4),
         "threshold": threshold,

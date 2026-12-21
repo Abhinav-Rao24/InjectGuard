@@ -24,6 +24,17 @@ from checks import artifact, attestation, av_agreement, challenge_response, fusi
 from config import CONFIG
 from media import MediaError, duration_seconds, extract_audio, extract_frames, probe
 
+def _native(obj):
+    """Coerce numpy scalars to native Python types so the response serialises."""
+    if isinstance(obj, dict):
+        return {k: _native(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_native(v) for v in obj]
+    if hasattr(obj, "item"):
+        return obj.item()
+    return obj
+
+
 app = FastAPI(title="session-bound-capture verifier", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
@@ -153,6 +164,6 @@ async def verify(metadata: str = Form(...), media: UploadFile = File(...)) -> di
             "media_sha256": media_sha,
         }
         _audit(audit)
-        return result
+        return _native(result)
     finally:
         shutil.rmtree(work, ignore_errors=True)
