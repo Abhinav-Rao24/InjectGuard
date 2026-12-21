@@ -9,6 +9,18 @@ type Step = 'idle' | 'credential' | 'session' | 'challenge' | 'capture' | 'recor
 const params = new URLSearchParams(location.search);
 const AUTO = params.get('auto') === '1';
 const DURATION = Number(params.get('duration') ?? 4000);
+// Harness mode: the challenge is pre-issued to the harness because the capture
+// device is a file chosen before the browser launches. The challenge is still
+// server-signed, single-use, origin- and credential-bound.
+const PRESET = {
+  token: params.get('token') ?? '',
+  sid: params.get('sid') ?? '',
+  cid: params.get('cid') ?? '',
+  nonce: params.get('nonce') ?? '',
+  proof: params.get('proof') ?? '',
+  content: params.get('content') ?? '',
+};
+const HAS_PRESET = PRESET.token !== '' && PRESET.sid !== '' && PRESET.cid !== '';
 
 function StepRow({ name, state }: { name: string; state: Step }) {
   return (
@@ -35,11 +47,24 @@ export default function App() {
       setStep('credential');
       const cred = await createCredential();
 
-      setStep('session');
-      const session = await api.session(cred.pubkeyB64);
-
-      setStep('challenge');
-      const ch = await api.challenge(session.session_id);
+      let session = { session_id: PRESET.sid, server_time_ms: Date.now(), ttl_seconds: 60 };
+      let ch: Challenge;
+      if (HAS_PRESET) {
+        ch = {
+          challenge_id: PRESET.cid,
+          token: PRESET.token,
+          mode: 'phrase',
+          content: PRESET.content,
+          nonce: PRESET.nonce,
+          expires_at_ms: Date.now() + 60000,
+          server_time_ms: Date.now(),
+        };
+      } else {
+        setStep('session');
+        session = await api.session(cred.pubkeyB64);
+        setStep('challenge');
+        ch = await api.challenge(session.session_id);
+      }
       setChallenge(ch);
 
       setStep('capture');
@@ -53,7 +78,9 @@ export default function App() {
       const { blob, mimeType } = await record(cap.stream, DURATION);
 
       setStep('verify');
-      const proof = await signProof(cred, proofMessage(ch.challenge_id, session.session_id, ch.nonce));
+      const proof = HAS_PRESET
+        ? PRESET.proof
+        : await signProof(cred, proofMessage(ch.challenge_id, session.session_id, ch.nonce));
       const meta: CaptureMetadata = {
         session_id: session.session_id,
         challenge_id: ch.challenge_id,

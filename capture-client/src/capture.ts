@@ -101,6 +101,10 @@ export async function prepare(durationMs: number): Promise<Capture> {
   const video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
+  // The element has to be in the document and composited, otherwise headless
+  // Chromium never presents frames and requestVideoFrameCallback never fires.
+  video.style.cssText = 'position:fixed;left:0;bottom:0;width:320px;height:240px;opacity:0.01;pointer-events:none';
+  document.body.appendChild(video);
   video.srcObject = stream;
   await video.play().catch(() => {});
 
@@ -137,6 +141,7 @@ export async function prepare(durationMs: number): Promise<Capture> {
     height: Number(settings.height ?? 0),
     frame_rate: Number(settings.frameRate ?? 0),
   };
+  video.remove();
   const timing: FrameTiming = {
     timestamps_ms: timestamps,
     media_times_s: mediaTimes,
