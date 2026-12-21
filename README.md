@@ -73,14 +73,17 @@ calibrated on a disjoint calibration split. Commit: see `results/summary.json`
 
 | attack class | n | APCER (accepted) | 95% CI | abstain |
 | --- | --- | --- | --- | --- |
-| replay of a prior session | 13 | 7.7% | [0.0%, 23.1%] | 92.3% |
+| replay of a prior session | 13 | 7.7% | [0.0%, 23.1%] | 53.8% |
 | virtual-camera re-encode | 13 | 84.6% | [61.5%, 100.0%] | 15.4% |
 | screen recapture | 12 | 100.0% | [100.0%, 100.0%] | 0.0% |
 | face swap | 3 | 100.0% | [100.0%, 100.0%] | 0.0% |
 | lip-synced synthesis | 1 | 0.0% | [0.0%, 0.0%] | 100.0% |
 | audio injection | 0 | not measured | - | - |
 
-Genuine presentations: 13. BPCER 15.4%, genuine abstention 15.4%. Decision
+Genuine presentations: 13. BPCER 15.4%, genuine abstention 15.4%. Accept
+threshold 0.175 (set at the 1st percentile of calibration genuine scores), reject
+threshold 0.061 (10th percentile of calibration attack scores); the band between
+them is the abstain region. Decision
 latency: median 3.7 s, 95th percentile 7.3 s on one core with no GPU.
 
 Ablation, removing one check at a time and re-setting the threshold to 1% BPCER:
@@ -106,6 +109,17 @@ Read that table for what it says rather than what it should say:
   They carry the correct phrase, they are pixel-real, and the artifact model was
   trained on generated video, which does not generalise to a re-filmed screen or a
   blended face. This is the main negative result of the project.
+
+### Demo capture
+
+![genuine accepted, replay of a prior session abstained](docs/img/genuine-vs-replay.png)
+
+Left: a genuine presentation of the issued phrase, accepted at 0.185. Right: a
+replay of a prior session, which cannot contain the phrase the server chose,
+abstained at 0.061 with `challenge_response_failed` and `artifact_high`. The video
+preview is black in both because the screenshot is taken from a headless browser
+where the compositor does not paint the element; the frames themselves are in the
+recording the verifier analysed. `docs/img/demo.gif` is the same pair animated.
 
 ## Limitations
 

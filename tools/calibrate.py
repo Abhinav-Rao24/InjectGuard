@@ -83,7 +83,10 @@ def main(argv: list[str]) -> int:
     p_gen = 1.0 / (1.0 + np.exp(-(np.asarray(genuine) @ w + b)))
     p_atk = 1.0 / (1.0 + np.exp(-(np.asarray(attacks) @ w + b)))
     t_accept = float(np.quantile(p_gen, 0.01))
-    t_reject = float(np.quantile(p_atk, 0.50))
+    # Reject threshold at the 10th percentile of attack scores: an obvious attack
+    # should be rejected, not sent back for a retry. The band between the two
+    # thresholds is the abstain region.
+    t_reject = float(np.quantile(p_atk, 0.10))
     if t_reject >= t_accept:
         t_reject = max(0.0, t_accept - 0.15)
 

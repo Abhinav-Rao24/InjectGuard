@@ -13,7 +13,7 @@
  ],
  "bias": -1.2224077461617018,
  "t_accept": 0.175,
- "t_reject": 0.025,
+ "t_reject": 0.0606,
  "n_genuine": 14,
  "n_attack": 45,
  "calibration_split": "calib"

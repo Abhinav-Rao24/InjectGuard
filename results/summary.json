@@ -3,7 +3,7 @@
  "n_genuine": 13,
  "n_attack": 42,
  "t_accept": 0.175,
- "t_reject": 0.025,
+ "t_reject": 0.0606,
  "bpcer": 0.1538,
  "abstain_rate_genuine": 0.1538,
  "classes": {
@@ -78,7 +78,7 @@
     0.0,
     0.2308
    ],
-   "abstain_rate": 0.9231,
+   "abstain_rate": 0.5385,
    "median_score": 0.0608,
    "per_check": {
     "challenge_response": {

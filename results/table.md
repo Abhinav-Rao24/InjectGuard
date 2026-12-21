@@ -1,14 +1,14 @@
 # Results (test split)
 
 Genuine presentations: 13. Attack presentations: 42.
-Operating point: accept at 0.175, abstain below it down to 0.025.
+Operating point: accept at 0.175, abstain below it down to 0.061.
 BPCER 15.4%; genuine abstention 15.4%.
 
 | attack class | n | APCER (accepted) | 95% CI | abstain |
 | --- | --- | --- | --- | --- |
 | face_swap | 3 | 100.0% | [100.0%, 100.0%] | 0.0% |
 | lipsync_synthesis | 1 | 0.0% | [0.0%, 0.0%] | 100.0% |
-| replay_prior_session | 13 | 7.7% | [0.0%, 23.1%] | 92.3% |
+| replay_prior_session | 13 | 7.7% | [0.0%, 23.1%] | 53.8% |
 | screen_recapture | 12 | 100.0% | [100.0%, 100.0%] | 0.0% |
 | virtual_camera_reencode | 13 | 84.6% | [61.5%, 100.0%] | 15.4% |
 
