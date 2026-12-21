@@ -1,0 +1,20 @@
+{
+ "checks": [
+  "challenge_response",
+  "av_agreement",
+  "attestation",
+  "artifact"
+ ],
+ "weights": [
+  0.2272775431311795,
+  0.0,
+  0.0,
+  0.409642183579122
+ ],
+ "bias": -0.9166360659574427,
+ "t_accept": 0.2889,
+ "t_reject": 0.1006,
+ "n_genuine": 5,
+ "n_attack": 15,
+ "calibration_split": "calib"
+}

@@ -45,12 +45,21 @@ def features(checks: dict) -> list[float]:
 
 
 def fit(X: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, float]:
+    """Logistic regression with a monotonicity constraint.
+
+    Weights are projected onto the non-negative orthant after every step. A check
+    that is evidence of a genuine presentation must not be able to count against
+    one: without the constraint, a handful of calibration clips is enough to fit a
+    negative weight on a weak check and invert its meaning, which is exactly the
+    kind of silent nonsense this project is meant to avoid.
+    """
     w = np.zeros(X.shape[1])
     b = 0.0
     lr = 0.3
     for _ in range(4000):
         p = 1.0 / (1.0 + np.exp(-(X @ w + b)))
         w -= lr * (X.T @ (p - y) / len(y) + 1e-3 * w)
+        w = np.maximum(w, 0.0)
         b -= lr * float((p - y).mean())
     return w, b
 
