@@ -26,24 +26,51 @@ def features_for(clip: Path) -> dict:
     return video_features(frames)
 
 
-def main() -> int:
+CACHE = ROOT / "results" / "artifact_features.json"
+
+
+def cached_features(clip: Path, cache: dict) -> dict:
+    key = clip.name
+    if key in cache:
+        return cache[key]
+    feats = features_for(clip)
+    cache[key] = feats
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(cache, indent=1))
+    return feats
+
+
+def main(argv: list[str] | None = None) -> int:
     splits = json.loads((ROOT / "media" / "splits.json").read_text())
-    real_names = splits["train"]["real"]
+    real_names = splits["train"]
     fakes = sorted((ROOT / "media" / "fake").glob("*.mp4"))
     if not fakes:
         print("no generated clips found; nothing to train on")
         return 1
 
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    budget = int(argv[1]) if argv and len(argv) > 1 else 12
+    processed = 0
     rows, labels, names = [], [], []
     for name in real_names:
         clip = ROOT / "media" / "real" / name
         if not clip.exists():
             continue
-        rows.append([features_for(clip).get(f, 0.0) for f in FEATURES])
+        if clip.name not in cache and processed >= budget:
+            print(f"budget reached at {processed} clips; rerun to continue")
+            return 2
+        feats = cached_features(clip, cache)
+        processed += clip.name not in cache
+        rows.append([feats.get(f, 0.0) for f in FEATURES])
         labels.append(0)
         names.append(name)
     for clip in fakes:
-        rows.append([features_for(clip).get(f, 0.0) for f in FEATURES])
+        if clip.name not in cache and processed >= budget:
+            print(f"budget reached at {processed} clips; rerun to continue")
+            return 2
+        feats = cached_features(clip, cache)
+        processed += clip.name not in cache
+        rows.append([feats.get(f, 0.0) for f in FEATURES])
         labels.append(1)
         names.append(clip.name)
 
@@ -99,4 +126,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv))

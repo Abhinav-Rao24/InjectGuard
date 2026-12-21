@@ -1,0 +1,418 @@
+{
+ "real_1.mp4": {
+  "hf_ratio": 1.2170892704980962,
+  "blockiness": 0.9032513397080558,
+  "chroma_var": 0.3291981256445113,
+  "noise_residual": 0.014006776096565383,
+  "edge_density": 0.066864013671875,
+  "temporal_noise": 0.0010976189805660397
+ },
+ "real_2.mp4": {
+  "hf_ratio": 0.9775524901172281,
+  "blockiness": 1.050996259236947,
+  "chroma_var": 0.21540138495010466,
+  "noise_residual": 0.011482824189349627,
+  "edge_density": 0.05503571339142628,
+  "temporal_noise": 0.0004707344556472411
+ },
+ "real_20.mp4": {
+  "hf_ratio": 0.451677059605405,
+  "blockiness": 1.0165924859476518,
+  "chroma_var": 0.12667317927553112,
+  "noise_residual": 0.009003651101846952,
+  "edge_density": 0.03588399801168356,
+  "temporal_noise": 0.00010040060624305625
+ },
+ "real_21.mp4": {
+  "hf_ratio": 2.231582804676104,
+  "blockiness": 1.0119083759919651,
+  "chroma_var": 0.1302328184878235,
+  "noise_residual": 0.010783294215798378,
+  "edge_density": 0.03320917093528891,
+  "temporal_noise": 0.0008750083862276584
+ },
+ "real_22.mp4": {
+  "hf_ratio": 7.37143959416738,
+  "blockiness": 0.9951025026185172,
+  "chroma_var": 1.0381379181162924,
+  "noise_residual": 0.04238708136337144,
+  "edge_density": 0.25239170619419643,
+  "temporal_noise": 0.010170726667103521
+ },
+ "real_23.mp4": {
+  "hf_ratio": 1.0946577340828167,
+  "blockiness": 1.036083004772663,
+  "chroma_var": 0.4215566320275208,
+  "noise_residual": 0.02097426944412291,
+  "edge_density": 0.06857513427734375,
+  "temporal_noise": 0.0016108180916833007
+ },
+ "real_24.mp4": {
+  "hf_ratio": 0.6562216643179443,
+  "blockiness": 1.0292625225359393,
+  "chroma_var": 0.0998749609080327,
+  "noise_residual": 0.006010776656048913,
+  "edge_density": 0.030731447281376008,
+  "temporal_noise": 0.0028509844126085103
+ },
+ "real_25.mp4": {
+  "hf_ratio": 0.3838658245300561,
+  "blockiness": 1.0091480553150176,
+  "chroma_var": 0.2843318705940224,
+  "noise_residual": 0.010204724594950676,
+  "edge_density": 0.04660237630208333,
+  "temporal_noise": 0.001034215255239015
+ },
+ "real_26.mp4": {
+  "hf_ratio": 10.677305865022849,
+  "blockiness": 1.0149062212308249,
+  "chroma_var": 0.20961885964327484,
+  "noise_residual": 0.047095559562246,
+  "edge_density": 0.09034281412760417,
+  "temporal_noise": 0.00023969362694609524
+ },
+ "real_27.mp4": {
+  "hf_ratio": 0.687655579508678,
+  "blockiness": 1.0228298716511286,
+  "chroma_var": 0.09871043035163277,
+  "noise_residual": 0.005217145041873057,
+  "edge_density": 0.01963124376662234,
+  "temporal_noise": 0.0
+ },
+ "AniPortraitAudio_00683--xqtbz-pVp2g_1--AniPortraitAudio.mp4": {
+  "hf_ratio": 5.653061445487839,
+  "blockiness": 0.8776145826215329,
+  "chroma_var": 0.468438895919022,
+  "noise_residual": 0.028528762916507928,
+  "edge_density": 0.0962052055027174,
+  "temporal_noise": 0.0031903700299276893
+ },
+ "AniPortraitAudio_01045--eSHy8q1MP00_2--AniPortraitAudio.mp4": {
+  "hf_ratio": 2.739091400505826,
+  "blockiness": 0.9710356557773332,
+  "chroma_var": 0.4087820353464844,
+  "noise_residual": 0.028765781656286474,
+  "edge_density": 0.1775391142247087,
+  "temporal_noise": 0.004047606562627322
+ },
+ "AniPortraitAudio_01160--GLiEItdhO5A_1--AniPortraitAudio.mp4": {
+  "hf_ratio": 2.480858982133171,
+  "blockiness": 0.976837215423584,
+  "chroma_var": 2.704115650486808,
+  "noise_residual": 0.02723758578300476,
+  "edge_density": 0.14534033203125,
+  "temporal_noise": 0.001950163818438048
+ },
+ "AniPortraitAudio_03167--SOIdHcybQOY_1--AniPortraitAudio.mp4": {
+  "hf_ratio": 1.7666519639329634,
+  "blockiness": 0.9511426310494261,
+  "chroma_var": 0.40388005617481415,
+  "noise_residual": 0.01629997669490722,
+  "edge_density": 0.06308861498562794,
+  "temporal_noise": 0.0019906264812669765
+ },
+ "AniPortraitAudio_03921--nRLP98lG1YA_0--AniPortraitAudio.mp4": {
+  "hf_ratio": 3.9107868338421796,
+  "blockiness": 0.8136025071144104,
+  "chroma_var": 0.5288049198023939,
+  "noise_residual": 0.03628135585784912,
+  "edge_density": 0.063553466796875,
+  "temporal_noise": 0.001773796140973977
+ },
+ "AniPortraitAudio_04183--DF2ou1RxM6I_0--AniPortraitAudio.mp4": {
+  "hf_ratio": 1.4729942200113706,
+  "blockiness": 0.9842197674292105,
+  "chroma_var": 0.6352849793786282,
+  "noise_residual": 0.018561342627637915,
+  "edge_density": 0.1328067073115596,
+  "temporal_noise": 0.004015230021234286
+ },
+ "AniPortraitAudio_04450--yo7zTG1l-Oc_7--AniPortraitAudio.mp4": {
+  "hf_ratio": 1.7876248422508465,
+  "blockiness": 0.9458957969719637,
+  "chroma_var": 0.4093132494207703,
+  "noise_residual": 0.018522099624817254,
+  "edge_density": 0.08996408881870567,
+  "temporal_noise": 0.004348926467158027
+ },
+ "AniPortraitAudio_04612--n4EWeFRvVFk_12--AniPortraitAudio.mp4": {
+  "hf_ratio": 1.6061832272134642,
+  "blockiness": 0.9391213006550266,
+  "chroma_var": 0.459872679118477,
+  "noise_residual": 0.02129785554303277,
+  "edge_density": 0.053198168354649696,
+  "temporal_noise": 0.0007012007348560568
+ },
+ "AniPortraitAudio_04808--O0UH-hyZnHg_8--AniPortraitAudio.mp4": {
+  "hf_ratio": 1.7921918704511106,
+  "blockiness": 0.9498826923235407,
+  "chroma_var": 0.9361923366226574,
+  "noise_residual": 0.021111908175472944,
+  "edge_density": 0.138479268775796,
+  "temporal_noise": 0.005204451513097827
+ },
+ "AniPortraitAudio_06547--JowK0LgjsDk_0--AniPortraitAudio.mp4": {
+  "hf_ratio": 1.6630131930376257,
+  "blockiness": 0.962648199768517,
+  "chroma_var": 0.7544706656943871,
+  "noise_residual": 0.015728643816697786,
+  "edge_density": 0.09431325356791338,
+  "temporal_noise": 0.0025948808998090484
+ },
+ "AniPortraitAudio_06612--fchFQEPZXmw_1--AniPortraitAudio.mp4": {
+  "hf_ratio": 2.329462436427531,
+  "blockiness": 0.9494169936405392,
+  "chroma_var": 1.1611160401061962,
+  "noise_residual": 0.01621209282985353,
+  "edge_density": 0.13715765044445127,
+  "temporal_noise": 0.0036803064275911803
+ },
+ "AniPortraitAudio_06942--ZPMDA9N1itk_2--AniPortraitAudio.mp4": {
+  "hf_ratio": 2.928246489304202,
+  "blockiness": 0.9786717842022578,
+  "chroma_var": 0.7533515373147385,
+  "noise_residual": 0.030740998318475304,
+  "edge_density": 0.07232619776870265,
+  "temporal_noise": 0.0004356650229133034
+ },
+ "AniPortraitAudio_07174--Oui5yj3OvxQ_0--AniPortraitAudio.mp4": {
+  "hf_ratio": 2.151906113977924,
+  "blockiness": 0.8919358459588523,
+  "chroma_var": 0.8426066484520266,
+  "noise_residual": 0.02575328669327999,
+  "edge_density": 0.11362207715756426,
+  "temporal_noise": 0.0013789345581337051
+ },
+ "AniPortraitAudio_07231--1OV_pCU4dJU_2--AniPortraitAudio.mp4": {
+  "hf_ratio": 1.8953628194321757,
+  "blockiness": 0.9656330018962195,
+  "chroma_var": 2.1499412362604335,
+  "noise_residual": 0.017731586727527303,
+  "edge_density": 0.11268601723767202,
+  "temporal_noise": 0.004708263032548761
+ },
+ "Hallo2_00558--UEjGEXAndzY_19--Hallo2.mp4": {
+  "hf_ratio": 0.7297185450903869,
+  "blockiness": 1.0036257907296673,
+  "chroma_var": 0.9259838814590684,
+  "noise_residual": 0.012860798883731619,
+  "edge_density": 0.07668154167406487,
+  "temporal_noise": 0.0022061877386739194
+ },
+ "Hallo2_00677--xyh6G8sAoyg_56--Hallo2.mp4": {
+  "hf_ratio": 2.8627243209366062,
+  "blockiness": 0.982061259813242,
+  "chroma_var": 2.1944610742266075,
+  "noise_residual": 0.02203743966048831,
+  "edge_density": 0.14637841711511146,
+  "temporal_noise": 0.003681836201872487
+ },
+ "Hallo2_01260--yuQipNK_BiQ_5--Hallo2.mp4": {
+  "hf_ratio": 0.6215540537535287,
+  "blockiness": 0.9578285769030854,
+  "chroma_var": 2.7832380752871826,
+  "noise_residual": 0.010478718671947718,
+  "edge_density": 0.059212040256809546,
+  "temporal_noise": 0.00045213123815039457
+ },
+ "Hallo2_02744--HfEK1I-lBvQ_0--Hallo2.mp4": {
+  "hf_ratio": 0.9607625974344415,
+  "blockiness": 0.9880977725982666,
+  "chroma_var": 0.6080557868184778,
+  "noise_residual": 0.014421748779714107,
+  "edge_density": 0.08326513671875,
+  "temporal_noise": 0.0009417537445897016
+ },
+ "Hallo2_03136--OozjEZn9g2o_1--Hallo2.mp4": {
+  "hf_ratio": 0.5710299415973497,
+  "blockiness": 0.9704500806742701,
+  "chroma_var": 0.2897870453637602,
+  "noise_residual": 0.011763095004676745,
+  "edge_density": 0.07194532197097252,
+  "temporal_noise": 0.0008527402493755444
+ },
+ "Hallo2_04579--ZyQOxWQ63Vc_3--Hallo2.mp4": {
+  "hf_ratio": 0.6882604041364345,
+  "blockiness": 0.9913141365144768,
+  "chroma_var": 0.30690269637754886,
+  "noise_residual": 0.014700814442453431,
+  "edge_density": 0.10702469769646139,
+  "temporal_noise": 0.002400520922600339
+ },
+ "Hallo2_05445--nLY7Z6bZcMU_13--Hallo2.mp4": {
+  "hf_ratio": 0.8084115786406664,
+  "blockiness": 0.9689448623821653,
+  "chroma_var": 0.4468548489452174,
+  "noise_residual": 0.015210676880489136,
+  "edge_density": 0.09097311085668103,
+  "temporal_noise": 0.003829071321919308
+ },
+ "Hallo2_08536--qN3TquDtKdU_1--Hallo2.mp4": {
+  "hf_ratio": 1.116656838658627,
+  "blockiness": 0.95621779807117,
+  "chroma_var": 0.8158556987396157,
+  "noise_residual": 0.01604086731415276,
+  "edge_density": 0.10635739947677753,
+  "temporal_noise": 0.0017477793350689492
+ },
+ "Hallo2_08729--6IXtQx8SwBE_7--Hallo2.mp4": {
+  "hf_ratio": 1.302809271903762,
+  "blockiness": 0.9850458859420214,
+  "chroma_var": 0.6631034174752839,
+  "noise_residual": 0.01788842733033368,
+  "edge_density": 0.0962280523581583,
+  "temporal_noise": 0.002382629322109081
+ },
+ "Hallo2_09593--xyh6G8sAoyg_56--Hallo2.mp4": {
+  "hf_ratio": 0.7188806674759713,
+  "blockiness": 0.9702773463558143,
+  "chroma_var": 0.6023826609644157,
+  "noise_residual": 0.015386173383555782,
+  "edge_density": 0.07227067544426717,
+  "temporal_noise": 0.004866196596363591
+ },
+ "Hallo2_10720--k5bN73OnGmo_0--Hallo2.mp4": {
+  "hf_ratio": 0.48573548401591904,
+  "blockiness": 0.9420045384189539,
+  "chroma_var": 1.2389017669299764,
+  "noise_residual": 0.010074625290080644,
+  "edge_density": 0.08399120130037006,
+  "temporal_noise": 0.0010204425957685305
+ },
+ "Hallo2_13066--s46ea_MILvk_0--Hallo2.mp4": {
+  "hf_ratio": 2.44215386404968,
+  "blockiness": 0.9857372206610602,
+  "chroma_var": 0.8570821377075163,
+  "noise_residual": 0.024345884116383287,
+  "edge_density": 0.12545528927364866,
+  "temporal_noise": 0.002521512211079441
+ },
+ "Hallo2_13892--xbHSfACHWQE_1--Hallo2.mp4": {
+  "hf_ratio": 0.42808962219958735,
+  "blockiness": 0.9943683526732705,
+  "chroma_var": 0.32399510491428546,
+  "noise_residual": 0.012959441855888475,
+  "edge_density": 0.07126326127485795,
+  "temporal_noise": 0.0038225290195827008
+ },
+ "Hallo2_16157--Ho-Sv55Yh20_0--Hallo2.mp4": {
+  "hf_ratio": 0.9256174422846434,
+  "blockiness": 0.9599596022390852,
+  "chroma_var": 0.33075699962011634,
+  "noise_residual": 0.015606964554856806,
+  "edge_density": 0.09129887001187194,
+  "temporal_noise": 0.0017285343827837605
+ },
+ "LivePortrait_00198--H_c_crxV9O8_0--LivePortrait.mp4": {
+  "hf_ratio": 0.3902065568562891,
+  "blockiness": 0.9810627543926239,
+  "chroma_var": 0.6175796543304745,
+  "noise_residual": 0.01080136289820075,
+  "edge_density": 0.04904281616210938,
+  "temporal_noise": 0.0004355682386085391
+ },
+ "LivePortrait_00462--OMGBYSEJ4CU_5--LivePortrait.mp4": {
+  "hf_ratio": 0.3474305180483148,
+  "blockiness": 1.0360808711533154,
+  "chroma_var": 0.33514672606378204,
+  "noise_residual": 0.009610150188822811,
+  "edge_density": 0.0510711669921875,
+  "temporal_noise": 0.0031734059046921803
+ },
+ "LivePortrait_00837--fx8frruNZxA_7--LivePortrait.mp4": {
+  "hf_ratio": 0.22042958356117728,
+  "blockiness": 1.060834019780159,
+  "chroma_var": 0.446895540362717,
+  "noise_residual": 0.0086201923340559,
+  "edge_density": 0.04725738525390625,
+  "temporal_noise": 0.001624041897370122
+ },
+ "LivePortrait_01211--xbHSfACHWQE_0--LivePortrait.mp4": {
+  "hf_ratio": 0.4848356127624664,
+  "blockiness": 0.9662205183506012,
+  "chroma_var": 0.25695901844737246,
+  "noise_residual": 0.011553464690223336,
+  "edge_density": 0.09127059936523438,
+  "temporal_noise": 0.003979953937232494
+ },
+ "LivePortrait_01259--jJcg8J0bEqI_10--LivePortrait.mp4": {
+  "hf_ratio": 0.9506993863390408,
+  "blockiness": 0.9769146574395043,
+  "chroma_var": 0.3012381146899235,
+  "noise_residual": 0.013599130371585489,
+  "edge_density": 0.11284833635602678,
+  "temporal_noise": 0.004798408966685124
+ },
+ "LivePortrait_01835--AOv5WvKX57s_0--LivePortrait.mp4": {
+  "hf_ratio": 0.8482668195094258,
+  "blockiness": 1.002435262799263,
+  "chroma_var": 0.8838516224227736,
+  "noise_residual": 0.010951543441042304,
+  "edge_density": 0.0761676025390625,
+  "temporal_noise": 0.0009832411233219318
+ },
+ "LivePortrait_01952--eXzoP6NYjRk_1--LivePortrait.mp4": {
+  "hf_ratio": 0.864342527919095,
+  "blockiness": 0.986530676484108,
+  "chroma_var": 0.5948899136407702,
+  "noise_residual": 0.013270398769527673,
+  "edge_density": 0.09729202270507813,
+  "temporal_noise": 0.002834647670940701
+ },
+ "LivePortrait_02541--GzX6l-y4YeY_16--LivePortrait.mp4": {
+  "hf_ratio": 0.4323159155361869,
+  "blockiness": 0.9004848903417587,
+  "chroma_var": 0.41644649588049604,
+  "noise_residual": 0.012895683189854026,
+  "edge_density": 0.04851593017578125,
+  "temporal_noise": 0.0010854144650511443
+ },
+ "LivePortrait_04575--Lqg5fiwIQso_9--LivePortrait.mp4": {
+  "hf_ratio": 0.9927370740766623,
+  "blockiness": 1.007405103706732,
+  "chroma_var": 0.6648905188552408,
+  "noise_residual": 0.015864782429080668,
+  "edge_density": 0.10230745144975864,
+  "temporal_noise": 0.0011119150082793152
+ },
+ "LivePortrait_04612--dvbePi1o_Q0_12--LivePortrait.mp4": {
+  "hf_ratio": 0.2776351900527275,
+  "blockiness": 0.952587621808052,
+  "chroma_var": 0.41076451589980195,
+  "noise_residual": 0.009118215506896376,
+  "edge_density": 0.03643600463867187,
+  "temporal_noise": 0.002423323310462625
+ },
+ "LivePortrait_04879--dJbOhN7hBAw_1--LivePortrait.mp4": {
+  "hf_ratio": 0.3446690135105783,
+  "blockiness": 1.093027906842751,
+  "chroma_var": 1.0075520860360583,
+  "noise_residual": 0.00978580851218488,
+  "edge_density": 0.059214072652382425,
+  "temporal_noise": 0.00216961945487379
+ },
+ "LivePortrait_04910---LCqZeb1de0_2--LivePortrait.mp4": {
+  "hf_ratio": 0.658941280579826,
+  "blockiness": 0.9581659591197967,
+  "chroma_var": 0.5102747905015051,
+  "noise_residual": 0.012179345190525055,
+  "edge_density": 0.0999688720703125,
+  "temporal_noise": 0.0003321788092661235
+ },
+ "LivePortrait_05737--ljrdxgsfdug_3--LivePortrait.mp4": {
+  "hf_ratio": 0.9599811051997846,
+  "blockiness": 1.0086109656095505,
+  "chroma_var": 0.19804486480147543,
+  "noise_residual": 0.009463428175076843,
+  "edge_density": 0.06652984619140626,
+  "temporal_noise": 0.0018581830049192326
+ },
+ "LivePortrait_06574--B24Dt1HKKOM_14--LivePortrait.mp4": {
+  "hf_ratio": 0.7338584673362658,
+  "blockiness": 0.9610208678245544,
+  "chroma_var": 0.2444035952223428,
+  "noise_residual": 0.014392462531104685,
+  "edge_density": 0.10821609497070313,
+  "temporal_noise": 0.004734370979811933
+ }
+}
