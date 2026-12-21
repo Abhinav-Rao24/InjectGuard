@@ -67,59 +67,67 @@ the challenge and the binding carry the weight and the classifiers are secondary
 
 ## Results
 
-Produced by `results/test.jsonl` on the test split, with the fusion model
-calibrated on a disjoint calibration split. Commit: see `results/summary.json`
-(`git log -1` at the time of the run is recorded there by the harness line `ts`).
+Produced by `results/test.jsonl`: every presentation below is a real capture in a
+real browser through the harness, and every number is computed by
+`tools/evaluate.py` from that file. Fusion was calibrated on a disjoint split
+(`results/calib.jsonl`), and the artifact and recapture models were trained on a
+third split, so no clip used to train anything is evaluated.
 
 | attack class | n | APCER (accepted) | 95% CI | abstain |
 | --- | --- | --- | --- | --- |
-| replay of a prior session | 13 | 7.7% | [0.0%, 23.1%] | 53.8% |
-| virtual-camera re-encode | 13 | 84.6% | [61.5%, 100.0%] | 15.4% |
-| screen recapture | 12 | 100.0% | [100.0%, 100.0%] | 0.0% |
-| face swap | 3 | 100.0% | [100.0%, 100.0%] | 0.0% |
-| lip-synced synthesis | 1 | 0.0% | [0.0%, 0.0%] | 100.0% |
-| audio injection | 0 | not measured | - | - |
+| replay of a prior session | 10 | 0.0% | [0.0, 0.0] | 40.0% |
+| lip-synced synthesis | 9 | 0.0% | [0.0, 0.0] | 55.6% |
+| audio injection (still frame + TTS) | 10 | 0.0% | [0.0, 0.0] | 0.0% |
+| screen recapture | 10 | 30.0% | [0.0, 60.0] | 70.0% |
+| virtual-camera re-encode | 10 | 70.0% | [40.0, 100.0] | 30.0% |
+| face swap | 10 | 80.0% | [50.0, 100.0] | 20.0% |
 
-Genuine presentations: 13. BPCER 15.4%, genuine abstention 15.4%. Accept
-threshold 0.175 (set at the 1st percentile of calibration genuine scores), reject
-threshold 0.061 (10th percentile of calibration attack scores); the band between
-them is the abstain region. Decision
-latency: median 3.7 s, 95th percentile 7.3 s on one core with no GPU.
+Genuine presentations: 10, BPCER 0.0%, genuine abstention 0.0%. Accept threshold
+0.162, reject threshold 0.045, both set on the calibration split. Decision latency:
+median 4.1 s, 95th percentile 7.1 s on one core with no GPU.
 
-Ablation, removing one check at a time and re-setting the threshold to 1% BPCER:
+### Ablation
 
-| removed check | replay | re-encode | recapture | face swap |
-| --- | --- | --- | --- | --- |
-| challenge-response | 7.7% | 100.0% | 100.0% | 100.0% |
-| audio-visual | 7.7% | 100.0% | 100.0% | 100.0% |
-| attestation | 7.7% | 100.0% | 100.0% | 100.0% |
-| artifact | 0.0% | 92.3% | 100.0% | 100.0% |
+Fusion with one check removed, threshold re-set to 1% BPCER on genuine
+presentations, so each row answers "what would this class cost without that check":
 
-Read that table for what it says rather than what it should say:
+| removed check | replay | lip-sync | audio inj. | recapture | re-encode | face swap |
+| --- | --- | --- | --- | --- | --- | --- |
+| challenge-response | 100.0% | 88.9% | 0.0% | 0.0% | 80.0% | 90.0% |
+| audio-visual | 0.0% | 0.0% | 0.0% | 0.0% | 70.0% | 60.0% |
+| attestation | 0.0% | 0.0% | 0.0% | 0.0% | 70.0% | 60.0% |
+| artifact | 0.0% | 0.0% | 0.0% | 0.0% | 70.0% | 60.0% |
+| recapture | 0.0% | 0.0% | 0.0% | 0.0% | 70.0% | 60.0% |
 
-- **Replay of a prior session is caught, and only by challenge-response.** Removing
-  that check leaves the class at 7.7% accepted; the other checks cannot see the
-  difference, which is the point of binding a fresh challenge to the session.
-- **Lip-synced synthesis is caught in this setup for the wrong reason.** We cannot
-  generate a lip-sync of the *issued* phrase on this machine, so the generated clip
-  says something else and challenge-response rejects it. A real attacker would
-  synthesise the correct phrase; the honest expectation is that this class would
-  then rest entirely on the artifact score.
-- **Screen recapture, face swap and virtual-camera re-encode are not caught.**
-  They carry the correct phrase, they are pixel-real, and the artifact model was
-  trained on generated video, which does not generalise to a re-filmed screen or a
-  blended face. This is the main negative result of the project.
+Read the table for what it says:
 
-### Demo capture
+- **Challenge-response carries replay and lip-sync.** Remove it and replay goes to
+  100% accepted and lip-sync to 88.9%. That is the freshness invariant doing the
+  work, not a classifier.
+- **Audio injection is caught by a decisive rule, not a score.** A video track with
+  no mouth motion at all is a still image; the verifier rejects on that fact
+  regardless of the fused score. The ablation row shows 0% because the rule is not
+  part of the weighted sum, which is deliberate and documented below.
+- **Screen recapture is partly caught by the dedicated recapture detector** (30%
+  accepted, 70% abstained), and the residual is the simulation being imperfect:
+  the harness recapture is a re-render, not a phone filming a screen, so some
+  samples lose the artifacts the detector keys on.
+- **Virtual-camera re-encode and face swap are not caught.** Both carry the correct
+  phrase, both are pixel-real, and neither the artifact model (trained on generated
+  video) nor the recapture model (trained on re-rendered screens) is the right
+  detector for them. This is the main negative result.
 
-![genuine accepted, replay of a prior session abstained](docs/img/genuine-vs-replay.png)
+### Hard rules next to the learned fusion
 
-Left: a genuine presentation of the issued phrase, accepted at 0.185. Right: a
-replay of a prior session, which cannot contain the phrase the server chose,
-abstained at 0.061 with `challenge_response_failed` and `artifact_high`. The video
-preview is black in both because the screenshot is taken from a headless browser
-where the compositor does not paint the element; the frames themselves are in the
-recording the verifier analysed. `docs/img/demo.gif` is the same pair animated.
+Two decisions are not scores:
+
+- a video track with no mouth motion (`av_no_mouth_motion`) is rejected outright;
+- a presentation whose challenge token fails verification is rejected before any
+  check runs, with score 0.
+
+Everything else goes through the calibrated weighted sum. Keeping the rules
+separate from the weights is what makes the ablation readable: removing a check
+removes its contribution, not the rules.
 
 ## Limitations
 

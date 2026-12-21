@@ -62,8 +62,9 @@ def plan(split: str, limit: int | None, classes: list[str], seed: int = 11) -> l
                 # shrink the class).
                 jobs.append({"scenario": cls, "clip": pool[idx % len(pool)], "is_fake_media": True})
                 continue
-            donor = reals[(idx + 3) % len(reals)]
-            jobs.append({"scenario": cls, "clip": clip, "donor": donor})
+            for rep in range(2):
+                donor = reals[(idx + 3 + rep * 2) % len(reals)]
+                jobs.append({"scenario": cls, "clip": clip, "donor": donor, "rep": rep})
     return jobs
 
 
@@ -75,6 +76,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="")
     ap.add_argument("--budget-seconds", type=float, default=100.0)
     ap.add_argument("--max-runs", type=int, default=99)
+    ap.add_argument("--target-per-class", type=int, default=10)
     args = ap.parse_args(argv)
 
     classes = [c.strip() for c in args.classes.split(",") if c.strip()] or CLASSES
@@ -82,21 +84,22 @@ def main(argv: list[str] | None = None) -> int:
     out_path = Path(args.out) if args.out else RESULTS / f"{args.split}.jsonl"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    done_keys = set()
+    counts: dict[str, int] = {}
     if out_path.exists():
         for line in out_path.read_text().splitlines():
             try:
                 row = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            done_keys.add((row["scenario"], row["clip"], row.get("donor", "")))
+            if not (row.get("verdict") or {}).get("checks"):
+                continue
+            counts[row["scenario"]] = counts.get(row["scenario"], 0) + 1
 
     client = HarnessClient()
     started = time.time()
     ran = 0
     for job in jobs:
-        key = (job["scenario"], str(job["clip"]), str(job.get("donor", "")))
-        if key in done_keys:
+        if counts.get(job["scenario"], 0) >= args.target_per_class:
             continue
         if ran >= args.max_runs or time.time() - started > args.budget_seconds:
             break
@@ -112,6 +115,8 @@ def main(argv: list[str] | None = None) -> int:
         with out_path.open("a") as fh:
             fh.write(json.dumps(record) + "\n")
         ran += 1
+        if (record.get("verdict") or {}).get("checks"):
+            counts[record["scenario"]] = counts.get(record["scenario"], 0) + 1
         verdict = record.get("verdict") or {}
         print(
             f"{record['scenario']:24s} {Path(record['clip']).name:28s} "
@@ -119,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
             f"{','.join(verdict.get('reason_codes', []))[:60]}",
             flush=True,
         )
-    remaining = len(jobs) - len(done_keys) - ran
+    remaining = sum(max(0, args.target_per_class - counts.get(c, 0)) for c in classes)
     print(f"ran={ran} remaining={remaining} out={out_path}", flush=True)
     return 0
 

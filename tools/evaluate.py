@@ -44,6 +44,11 @@ def load(path: Path) -> list[dict]:
 
 
 def fused(checks: dict, model: dict, drop: str | None = None) -> float:
+    # The live verifier applies a decisive override for a video track with no mouth
+    # motion at all. Evaluation has to apply the same rule or it reports decisions
+    # the system does not make.
+    if checks.get("av_agreement", {}).get("reason") == "no_mouth_motion":
+        return 0.0
     feats = []
     for name in CHECKS:
         if name == drop:

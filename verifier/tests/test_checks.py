@@ -32,6 +32,7 @@ def test_abstain_band_is_reachable_and_ordered():
         "av_agreement": _check("av_agreement", 0.55, True),
         "attestation": _check("attestation", 0.6, False),
         "artifact": _check("artifact", 0.45, False),
+        "recapture": _check("recapture", 0.55, False),
     }
     out = fusion.fuse(checks, None)
     assert out["t_reject"] < out["t_accept"]
@@ -45,6 +46,7 @@ def test_weak_evidence_abstains_instead_of_accepting():
         "av_agreement": _check("av_agreement", 0.45, True),
         "attestation": _check("attestation", 0.5, False),
         "artifact": _check("artifact", 0.5, True),
+        "recapture": _check("recapture", 0.5, True),
     }
     out = fusion.fuse(checks, None)
     assert out["decision"] != "accept", out
@@ -56,6 +58,7 @@ def test_all_checks_strong_accepts():
         "av_agreement": _check("av_agreement", 0.9, True),
         "attestation": _check("attestation", 0.95, True),
         "artifact": _check("artifact", 0.9, True),
+        "recapture": _check("recapture", 0.9, True),
     }
     out = fusion.fuse(checks, None)
     assert out["decision"] == "accept", out
@@ -72,12 +75,14 @@ def test_reason_codes_surface_each_failure():
         "av_agreement": {"name": "av_agreement", "passed": False, "score": 0.0, "reason": "no_mouth_motion"},
         "attestation": {"name": "attestation", "passed": False, "score": 0.5, "flags": ["virtual_video_device"]},
         "artifact": {"name": "artifact", "passed": False, "score": 0.2, "trained": True},
+        "recapture": {"name": "recapture", "passed": False, "score": 0.1, "trained": True},
     }
     codes = fusion.reason_codes(checks, presentation_ok=True)
     assert "challenge_response_failed" in codes
     assert "av_no_mouth_motion" in codes
     assert "att_virtual_video_device" in codes
     assert "artifact_high" in codes
+    assert "recapture_suspected" in codes
 
 
 def test_presentation_rejection_is_its_own_reason():

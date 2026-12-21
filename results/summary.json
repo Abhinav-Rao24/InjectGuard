@@ -1,31 +1,31 @@
 {
  "split": "test",
  "n_genuine": 10,
- "n_attack": 31,
+ "n_attack": 59,
  "t_accept": 0.1621,
  "t_reject": 0.0447,
  "bpcer": 0.0,
  "abstain_rate_genuine": 0.0,
  "classes": {
-  "face_swap": {
-   "n": 6,
-   "apcer_at_operating_point": 1.0,
+  "audio_injection": {
+   "n": 10,
+   "apcer_at_operating_point": 0.0,
    "apcer_ci95": [
-    1.0,
-    1.0
+    0.0,
+    0.0
    ],
    "abstain_rate": 0.0,
-   "median_score": 0.381,
+   "median_score": 0.0,
    "per_check": {
     "challenge_response": {
-     "attack_score_median": 0.864,
+     "attack_score_median": 1.0,
      "genuine_score_median": 0.817,
-     "attack_detect_rate_at_threshold": 0.333
+     "attack_detect_rate_at_threshold": 0.0
     },
     "av_agreement": {
-     "attack_score_median": 0.159,
+     "attack_score_median": 0.208,
      "genuine_score_median": 0.258,
-     "attack_detect_rate_at_threshold": 0.167
+     "attack_detect_rate_at_threshold": 0.2
     },
     "attestation": {
      "attack_score_median": 0.8,
@@ -33,44 +33,81 @@
      "attack_detect_rate_at_threshold": 0.0
     },
     "artifact": {
-     "attack_score_median": 0.491,
+     "attack_score_median": 0.557,
      "genuine_score_median": 0.406,
-     "attack_detect_rate_at_threshold": 0.0
+     "attack_detect_rate_at_threshold": 0.2
     },
     "recapture": {
      "attack_score_median": 1.0,
      "genuine_score_median": 1.0,
-     "attack_detect_rate_at_threshold": 0.333
+     "attack_detect_rate_at_threshold": 0.2
+    }
+   }
+  },
+  "face_swap": {
+   "n": 10,
+   "apcer_at_operating_point": 0.8,
+   "apcer_ci95": [
+    0.5,
+    1.0
+   ],
+   "abstain_rate": 0.2,
+   "median_score": 0.2591,
+   "per_check": {
+    "challenge_response": {
+     "attack_score_median": 0.764,
+     "genuine_score_median": 0.817,
+     "attack_detect_rate_at_threshold": 0.4
+    },
+    "av_agreement": {
+     "attack_score_median": 0.159,
+     "genuine_score_median": 0.258,
+     "attack_detect_rate_at_threshold": 0.2
+    },
+    "attestation": {
+     "attack_score_median": 0.8,
+     "genuine_score_median": 0.8,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "artifact": {
+     "attack_score_median": 0.485,
+     "genuine_score_median": 0.406,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "recapture": {
+     "attack_score_median": 0.999,
+     "genuine_score_median": 1.0,
+     "attack_detect_rate_at_threshold": 0.4
     }
    }
   },
   "lipsync_synthesis": {
-   "n": 1,
+   "n": 9,
    "apcer_at_operating_point": 0.0,
    "apcer_ci95": [
     0.0,
     0.0
    ],
-   "abstain_rate": 0.0,
-   "median_score": 0.0258,
+   "abstain_rate": 0.5556,
+   "median_score": 0.0707,
    "per_check": {
     "challenge_response": {
-     "attack_score_median": 0.0,
+     "attack_score_median": 0.062,
      "genuine_score_median": 0.817,
      "attack_detect_rate_at_threshold": 1.0
     },
     "av_agreement": {
-     "attack_score_median": 0.542,
+     "attack_score_median": 0.387,
      "genuine_score_median": 0.258,
      "attack_detect_rate_at_threshold": 0.0
     },
     "attestation": {
-     "attack_score_median": 0.6,
+     "attack_score_median": 0.8,
      "genuine_score_median": 0.8,
-     "attack_detect_rate_at_threshold": 1.0
+     "attack_detect_rate_at_threshold": 0.111
     },
     "artifact": {
-     "attack_score_median": 0.201,
+     "attack_score_median": 0.216,
      "genuine_score_median": 0.406,
      "attack_detect_rate_at_threshold": 0.0
     },
@@ -156,39 +193,39 @@
    }
   },
   "virtual_camera_reencode": {
-   "n": 4,
-   "apcer_at_operating_point": 0.75,
+   "n": 10,
+   "apcer_at_operating_point": 0.7,
    "apcer_ci95": [
-    0.25,
+    0.4,
     1.0
    ],
-   "abstain_rate": 0.25,
-   "median_score": 0.3321,
+   "abstain_rate": 0.3,
+   "median_score": 0.3179,
    "per_check": {
     "challenge_response": {
-     "attack_score_median": 0.855,
+     "attack_score_median": 0.845,
      "genuine_score_median": 0.817,
-     "attack_detect_rate_at_threshold": 0.25
+     "attack_detect_rate_at_threshold": 0.2
     },
     "av_agreement": {
-     "attack_score_median": 0.22,
+     "attack_score_median": 0.214,
      "genuine_score_median": 0.258,
-     "attack_detect_rate_at_threshold": 0.25
+     "attack_detect_rate_at_threshold": 0.1
     },
     "attestation": {
      "attack_score_median": 0.8,
      "genuine_score_median": 0.8,
-     "attack_detect_rate_at_threshold": 0.0
+     "attack_detect_rate_at_threshold": 0.1
     },
     "artifact": {
-     "attack_score_median": 0.58,
+     "attack_score_median": 0.591,
      "genuine_score_median": 0.406,
-     "attack_detect_rate_at_threshold": 0.0
+     "attack_detect_rate_at_threshold": 0.1
     },
     "recapture": {
      "attack_score_median": 1.0,
      "genuine_score_median": 1.0,
-     "attack_detect_rate_at_threshold": 0.0
+     "attack_detect_rate_at_threshold": 0.3
     }
    }
   }
@@ -196,47 +233,52 @@
  "ablation": {
   "without_challenge_response": {
    "bpcer_at_same_rule": 0.0,
-   "face_swap": 0.8333,
-   "lipsync_synthesis": 0.0,
+   "audio_injection": 0.0,
+   "face_swap": 0.9,
+   "lipsync_synthesis": 0.8889,
    "replay_prior_session": 1.0,
    "screen_recapture": 0.0,
-   "virtual_camera_reencode": 1.0
+   "virtual_camera_reencode": 0.8
   },
   "without_av_agreement": {
    "bpcer_at_same_rule": 0.1,
-   "face_swap": 0.6667,
+   "audio_injection": 0.0,
+   "face_swap": 0.6,
    "lipsync_synthesis": 0.0,
    "replay_prior_session": 0.0,
    "screen_recapture": 0.0,
-   "virtual_camera_reencode": 0.75
+   "virtual_camera_reencode": 0.7
   },
   "without_attestation": {
    "bpcer_at_same_rule": 0.1,
-   "face_swap": 0.6667,
+   "audio_injection": 0.0,
+   "face_swap": 0.6,
    "lipsync_synthesis": 0.0,
    "replay_prior_session": 0.0,
    "screen_recapture": 0.0,
-   "virtual_camera_reencode": 0.75
+   "virtual_camera_reencode": 0.7
   },
   "without_artifact": {
    "bpcer_at_same_rule": 0.1,
-   "face_swap": 0.6667,
+   "audio_injection": 0.0,
+   "face_swap": 0.6,
    "lipsync_synthesis": 0.0,
    "replay_prior_session": 0.0,
    "screen_recapture": 0.0,
-   "virtual_camera_reencode": 0.75
+   "virtual_camera_reencode": 0.7
   },
   "without_recapture": {
    "bpcer_at_same_rule": 0.1,
-   "face_swap": 0.8333,
+   "audio_injection": 0.0,
+   "face_swap": 0.7,
    "lipsync_synthesis": 0.0,
    "replay_prior_session": 0.0,
    "screen_recapture": 0.8,
-   "virtual_camera_reencode": 0.75
+   "virtual_camera_reencode": 0.7
   }
  },
  "latency_ms": {
-  "median": 4203,
-  "p95": 5710
+  "median": 4075,
+  "p95": 7051
  }
 }

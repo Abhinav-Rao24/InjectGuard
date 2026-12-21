@@ -51,6 +51,22 @@ def fuse(checks: dict, model: dict | None) -> dict:
         t_accept, t_reject = 0.80, 0.35
         trained = False
 
+    # Decisive overrides. Some evidence is not a score to weigh but a fact: a
+    # video track with no mouth motion at all is a still image, and no combination
+    # of other scores makes it a person answering a challenge. These are applied
+    # after fusion and are listed in the README as hard rules.
+    av = checks.get("av_agreement", {})
+    if av.get("reason") == "no_mouth_motion":
+        return {
+            "fused_score": round(min(p_genuine, t_reject), 4),
+            "decision": "reject",
+            "t_accept": t_accept,
+            "t_reject": t_reject,
+            "fusion_trained": trained,
+            "features": [round(f, 3) for f in feats],
+            "override": "av_no_mouth_motion",
+        }
+
     if p_genuine >= t_accept:
         decision = "accept"
     elif p_genuine <= t_reject:
