@@ -1,0 +1,178 @@
+{
+ "real_1.mp4:genuine": {
+  "moire_peak": 154.56606037928447,
+  "hf_falloff": 0.10650394592228515,
+  "noise_flatness": 0.9454003297407086,
+  "resample_periodicity": 0.04444956054378833,
+  "edge_sharpness": 0.003526836811077027,
+  "chroma_bleed": 0.051451653659510675
+ },
+ "real_1.mp4:recapture": {
+  "moire_peak": 168.77698473279318,
+  "hf_falloff": 0.1068054469832404,
+  "noise_flatness": 0.5116544251607626,
+  "resample_periodicity": 0.09953858408456047,
+  "edge_sharpness": 0.002744729242598017,
+  "chroma_bleed": 0.03289507946936913
+ },
+ "real_2.mp4:genuine": {
+  "moire_peak": 121.37033620490426,
+  "hf_falloff": 0.13660961545659342,
+  "noise_flatness": 1.1400584528976994,
+  "resample_periodicity": 0.09654696371095876,
+  "edge_sharpness": 0.0026054413756355643,
+  "chroma_bleed": 0.06818991517708972
+ },
+ "real_2.mp4:recapture": {
+  "moire_peak": 136.82196759719648,
+  "hf_falloff": 0.13377618378245829,
+  "noise_flatness": 0.5706333528772143,
+  "resample_periodicity": 0.05141840999325117,
+  "edge_sharpness": 0.002038628934921386,
+  "chroma_bleed": 0.04159300062391493
+ },
+ "real_22.mp4:genuine": {
+  "moire_peak": 47.480300656818926,
+  "hf_falloff": 0.2556292565234305,
+  "noise_flatness": 0.4967431082425134,
+  "resample_periodicity": 0.11424250315342631,
+  "edge_sharpness": 0.042740908761819206,
+  "chroma_bleed": 0.07458286944335026
+ },
+ "real_22.mp4:recapture": {
+  "moire_peak": 88.90045120973137,
+  "hf_falloff": 0.15619462249024602,
+  "noise_flatness": 0.49173786762252214,
+  "resample_periodicity": 0.08386294614562455,
+  "edge_sharpness": 0.009740411148717007,
+  "chroma_bleed": 0.043921087925730184
+ },
+ "real_25.mp4:genuine": {
+  "moire_peak": 77.2514106347516,
+  "hf_falloff": 0.1431412568554913,
+  "noise_flatness": 1.342120041897122,
+  "resample_periodicity": 0.13045242273559174,
+  "edge_sharpness": 0.0021581511246040463,
+  "chroma_bleed": 0.08388734705307904
+ },
+ "real_25.mp4:recapture": {
+  "moire_peak": 112.87189964425666,
+  "hf_falloff": 0.1261697356336449,
+  "noise_flatness": 0.6403223613117967,
+  "resample_periodicity": 0.0073417276301673455,
+  "edge_sharpness": 0.002478191803675145,
+  "chroma_bleed": 0.051181611204459
+ },
+ "real_29.mp4:genuine": {
+  "moire_peak": 130.50203845607047,
+  "hf_falloff": 0.1326216511953206,
+  "noise_flatness": 0.8525950054014915,
+  "resample_periodicity": 0.1041672667178015,
+  "edge_sharpness": 0.002136415293595443,
+  "chroma_bleed": 0.04134962692759396
+ },
+ "real_29.mp4:recapture": {
+  "moire_peak": 118.84369753706785,
+  "hf_falloff": 0.15207118526231342,
+  "noise_flatness": 0.5052023064928607,
+  "resample_periodicity": -0.006314690968793002,
+  "edge_sharpness": 0.001573878835188225,
+  "chroma_bleed": 0.0268357544942619
+ },
+ "real_31.mp4:genuine": {
+  "moire_peak": 86.71420497864032,
+  "hf_falloff": 0.13262417100915583,
+  "noise_flatness": 1.1235851653119089,
+  "resample_periodicity": 0.04644170622341335,
+  "edge_sharpness": 0.0027442165650427342,
+  "chroma_bleed": 0.08220646278530944
+ },
+ "real_31.mp4:recapture": {
+  "moire_peak": 113.81602633490085,
+  "hf_falloff": 0.11127266925760515,
+  "noise_flatness": 0.5593731672787898,
+  "resample_periodicity": -0.011873816867591813,
+  "edge_sharpness": 0.0024173063914834834,
+  "chroma_bleed": 0.04866928649104499
+ },
+ "real_32.mp4:genuine": {
+  "moire_peak": 179.819207022971,
+  "hf_falloff": 0.08837020953829205,
+  "noise_flatness": 0.6466620807215552,
+  "resample_periodicity": 0.11425394928018148,
+  "edge_sharpness": 0.0010813145765698412,
+  "chroma_bleed": 0.042723183226741214
+ },
+ "real_32.mp4:recapture": {
+  "moire_peak": 132.88458265168097,
+  "hf_falloff": 0.14244265274969503,
+  "noise_flatness": 0.33972263020650156,
+  "resample_periodicity": 0.02632730946788797,
+  "edge_sharpness": 0.0013437344508323197,
+  "chroma_bleed": 0.024994355245353355
+ },
+ "real_34.mp4:genuine": {
+  "moire_peak": 87.96553371264547,
+  "hf_falloff": 0.14038134176710268,
+  "noise_flatness": 0.7362397403274488,
+  "resample_periodicity": 0.0706744696944952,
+  "edge_sharpness": 0.008736709891645997,
+  "chroma_bleed": 0.11605119116512344
+ },
+ "real_34.mp4:recapture": {
+  "moire_peak": 107.3232362789815,
+  "hf_falloff": 0.11841896363430343,
+  "noise_flatness": 0.47843982785601974,
+  "resample_periodicity": 0.07635296058530609,
+  "edge_sharpness": 0.004222028112659852,
+  "chroma_bleed": 0.06677508884006077
+ },
+ "real_36.mp4:genuine": {
+  "moire_peak": 102.13322549150033,
+  "hf_falloff": 0.14528150753321528,
+  "noise_flatness": 1.099959225912696,
+  "resample_periodicity": 0.07031604563373894,
+  "edge_sharpness": 0.0046372259080055215,
+  "chroma_bleed": 0.10791269795678686
+ },
+ "real_36.mp4:recapture": {
+  "moire_peak": 144.76394333824948,
+  "hf_falloff": 0.12885534349576724,
+  "noise_flatness": 0.6234848096547267,
+  "resample_periodicity": 0.0016563166767203559,
+  "edge_sharpness": 0.0025615549723928175,
+  "chroma_bleed": 0.06448085510652829
+ },
+ "real_38.mp4:genuine": {
+  "moire_peak": 264.3765194761145,
+  "hf_falloff": 0.0766604706918669,
+  "noise_flatness": 0.7276032549762367,
+  "resample_periodicity": 0.08131910012000138,
+  "edge_sharpness": 0.0030432739295065403,
+  "chroma_bleed": 0.18316907695695464
+ },
+ "real_38.mp4:recapture": {
+  "moire_peak": 184.7578887295804,
+  "hf_falloff": 0.09547455978454877,
+  "noise_flatness": 0.47326214232864455,
+  "resample_periodicity": 0.06640875805169344,
+  "edge_sharpness": 0.002559128993501266,
+  "chroma_bleed": 0.10082910325792101
+ },
+ "real_4.mp4:genuine": {
+  "moire_peak": 163.8095359837635,
+  "hf_falloff": 0.08817677237114378,
+  "noise_flatness": 0.8802331169677367,
+  "resample_periodicity": -0.012672836828807538,
+  "edge_sharpness": 0.001873980916570872,
+  "chroma_bleed": 0.06362509497984208
+ },
+ "real_4.mp4:recapture": {
+  "moire_peak": 177.19534848510034,
+  "hf_falloff": 0.08972509758208021,
+  "noise_flatness": 0.6161528447726048,
+  "resample_periodicity": 0.06327033007983118,
+  "edge_sharpness": 0.0018491750961402431,
+  "chroma_bleed": 0.03658911013135723
+ }
+}

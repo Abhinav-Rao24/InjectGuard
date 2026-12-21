@@ -13,7 +13,7 @@ import json
 import math
 from pathlib import Path
 
-CHECK_ORDER = ["challenge_response", "av_agreement", "attestation", "artifact"]
+CHECK_ORDER = ["challenge_response", "av_agreement", "attestation", "artifact", "recapture"]
 
 
 def _clip(p: float, lo: float = 0.02, hi: float = 0.98) -> float:
@@ -83,4 +83,7 @@ def reason_codes(checks: dict, presentation_ok: bool) -> list[str]:
     art = checks.get("artifact", {})
     if art.get("trained", False) and not art.get("passed", True):
         codes.append("artifact_high")
+    rec = checks.get("recapture", {})
+    if rec.get("trained", False) and not rec.get("passed", True):
+        codes.append("recapture_suspected")
     return codes
