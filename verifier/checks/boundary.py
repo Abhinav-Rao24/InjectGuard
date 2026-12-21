@@ -78,7 +78,7 @@ def frame_features(path: Path) -> dict:
 
 
 def video_features(frames: list[Path]) -> dict:
-    rows = [frame_features(p) for p in frames[::3]]
+    rows = [frame_features(p) for p in frames[::5][:24]]
     rows = [r for r in rows if any(abs(v) > 0 for v in r.values())]
     if not rows:
         return {k: 0.0 for k in FEATURES}

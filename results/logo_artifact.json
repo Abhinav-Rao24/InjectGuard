@@ -1,0 +1,29 @@
+{
+ "pooled": {
+  "threshold": 0.51,
+  "false_positive_on_genuine": 0.167,
+  "detected_by_generator": {
+   "LivePortrait": 0.857,
+   "Hallo2": 1.0,
+   "AniPortraitAudio": 1.0
+  }
+ },
+ "without_LivePortrait": {
+  "threshold": 0.041,
+  "false_positive_on_genuine": 0.167,
+  "detected_on_held_out": 0.857,
+  "n_held_out": 14
+ },
+ "without_Hallo2": {
+  "threshold": 0.481,
+  "false_positive_on_genuine": 0.167,
+  "detected_on_held_out": 1.0,
+  "n_held_out": 14
+ },
+ "without_AniPortraitAudio": {
+  "threshold": 0.61,
+  "false_positive_on_genuine": 0.167,
+  "detected_on_held_out": 0.643,
+  "n_held_out": 14
+ }
+}

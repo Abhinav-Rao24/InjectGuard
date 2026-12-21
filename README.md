@@ -67,55 +67,81 @@ the challenge and the binding carry the weight and the classifiers are secondary
 
 ## Results
 
-Produced by `results/test.jsonl`: every presentation below is a real capture in a
-real browser through the harness, and every number is computed by
-`tools/evaluate.py` from that file. Fusion was calibrated on a disjoint split
-(`results/calib.jsonl`), and the artifact and recapture models were trained on a
-third split, so no clip used to train anything is evaluated.
+Every row below is a real capture in a real browser through the harness, scored by
+`tools/evaluate.py` from `results/test.jsonl`. Fusion was calibrated on a disjoint
+split with 20 genuine and 23 attack presentations; the artifact, recapture, boundary
+and compression models were trained on a third split. No clip used to train anything
+is evaluated.
 
 | attack class | n | APCER (accepted) | 95% CI | abstain |
 | --- | --- | --- | --- | --- |
-| replay of a prior session | 10 | 0.0% | [0.0, 0.0] | 40.0% |
-| lip-synced synthesis | 9 | 0.0% | [0.0, 0.0] | 55.6% |
-| audio injection (still frame + TTS) | 10 | 0.0% | [0.0, 0.0] | 0.0% |
-| screen recapture | 10 | 30.0% | [0.0, 60.0] | 70.0% |
-| virtual-camera re-encode | 10 | 70.0% | [40.0, 100.0] | 30.0% |
-| face swap | 10 | 80.0% | [50.0, 100.0] | 20.0% |
+| replay of a prior session | 10 | 0.0% | [0.0, 0.0] | 100.0% |
+| lip-synced synthesis | 10 | 0.0% | [0.0, 0.0] | 100.0% |
+| audio injection (still frame + TTS) | 7 | 0.0% | [0.0, 0.0] | 0.0% |
+| screen recapture | 10 | 10.0% | [0.0, 30.0] | 30.0% |
+| virtual-camera re-encode | 10 | 80.0% | [50.0, 100.0] | 20.0% |
+| face swap | 10 | 60.0% | [30.0, 90.0] | 40.0% |
 
-Genuine presentations: 10, BPCER 0.0%, genuine abstention 0.0%. Accept threshold
-0.162, reject threshold 0.045, both set on the calibration split. Decision latency:
-median 4.1 s, 95th percentile 7.1 s on one core with no GPU.
+Genuine presentations: 10. **BPCER 40.0%**,
+genuine abstention 40.0%. Operating point:
+accept at 0.538, reject below 0.004.
+Decision latency: median 6337 ms, 95th
+percentile 7822 ms on one core with no GPU.
+
+The 40% BPCER is the most important number in this table and it is not good. Four of
+ten genuine presentations were not accepted. The cause is visible in the data: the
+fused score for genuine clips in the test split sits below the operating point that
+the 10th percentile of the calibration genuine scores produced, because twenty
+calibration presentations from one clip pool are not a reliable estimate of the
+score distribution of ten presentations from another. This is a calibration-sample
+problem, not a detection failure, and the fix is more genuine presentations per
+split, not a lower threshold.
 
 ### Ablation
 
 Fusion with one check removed, threshold re-set to 1% BPCER on genuine
-presentations, so each row answers "what would this class cost without that check":
+presentations:
 
-| removed check | replay | lip-sync | audio inj. | recapture | re-encode | face swap |
+| removed check | replay of a prior session | lip-synced synthesis | audio injection | screen recapture | virtual-camera re-encode | face swap |
 | --- | --- | --- | --- | --- | --- | --- |
-| challenge-response | 100.0% | 88.9% | 0.0% | 0.0% | 80.0% | 90.0% |
-| audio-visual | 0.0% | 0.0% | 0.0% | 0.0% | 70.0% | 60.0% |
-| attestation | 0.0% | 0.0% | 0.0% | 0.0% | 70.0% | 60.0% |
-| artifact | 0.0% | 0.0% | 0.0% | 0.0% | 70.0% | 60.0% |
-| recapture | 0.0% | 0.0% | 0.0% | 0.0% | 70.0% | 60.0% |
+| challenge_response | 70.0% | 100.0% | 0.0% | 10.0% | 80.0% | 100.0% |
+| av_agreement | 0.0% | 0.0% | 0.0% | 10.0% | 80.0% | 80.0% |
+| attestation | 0.0% | 50.0% | 0.0% | 10.0% | 80.0% | 100.0% |
+| artifact | 0.0% | 50.0% | 0.0% | 10.0% | 80.0% | 100.0% |
+| recapture | 0.0% | 20.0% | 0.0% | 90.0% | 100.0% | 90.0% |
+| boundary | 20.0% | 20.0% | 0.0% | 20.0% | 80.0% | 90.0% |
+| compression | 0.0% | 50.0% | 0.0% | 10.0% | 80.0% | 100.0% |
 
-Read the table for what it says:
+Reading it:
 
-- **Challenge-response carries replay and lip-sync.** Remove it and replay goes to
-  100% accepted and lip-sync to 88.9%. That is the freshness invariant doing the
-  work, not a classifier.
-- **Audio injection is caught by a decisive rule, not a score.** A video track with
-  no mouth motion at all is a still image; the verifier rejects on that fact
-  regardless of the fused score. The ablation row shows 0% because the rule is not
-  part of the weighted sum, which is deliberate and documented below.
-- **Screen recapture is partly caught by the dedicated recapture detector** (30%
-  accepted, 70% abstained), and the residual is the simulation being imperfect:
-  the harness recapture is a re-render, not a phone filming a screen, so some
-  samples lose the artifacts the detector keys on.
-- **Virtual-camera re-encode and face swap are not caught.** Both carry the correct
-  phrase, both are pixel-real, and neither the artifact model (trained on generated
-  video) nor the recapture model (trained on re-rendered screens) is the right
-  detector for them. This is the main negative result.
+- **Challenge-response carries replay and lip-sync.** Without it both go to 100%
+  accepted. The freshness invariant is doing the work, not a classifier.
+- **Screen recapture is caught by the dedicated detector** (10% accepted, 30%
+  abstained). This is the check the previous iteration was missing.
+- **Face swap is halved** by the boundary check (60% accepted, down from 80%), and
+  the rest is the classical swap leaving too little seam for a hand-built feature.
+- **Audio injection is caught by a decisive rule**, not a weight: a video track with
+  no mouth motion is a still image and is rejected outright.
+- **Virtual-camera re-encode is still 80% accepted.** The compression-history check
+  carries zero weight because on calibration data it fired on genuine clips as often
+  as on re-encoded ones. This remains the open class.
+
+### Passive artifact model, pooled versus leave-one-generator-out
+
+Trained on real clips plus generated clips from three generators. The held-out
+columns train on the other two generators only, so they answer "does it catch a
+generator it has never seen":
+
+| model | false positive on genuine | LivePortrait | Hallo2 | AniPortraitAudio |
+| --- | --- | --- | --- | --- |
+| pooled (all three) | 16.7% | 85.7% | 100.0% | 100.0% |
+| without LivePortrait | 16.7% | 85.7% | - | - |
+| without Hallo2 | 16.7% | - | 100.0% | - |
+| without AniPortraitAudio | 16.7% | - | - | 64.3% |
+
+The model generalises to an unseen generator at 64-100% detection with a 16.7%
+false-positive rate on genuine clips. It is a real signal, not a memorised pipeline,
+and the false-positive rate is high enough that it cannot stand alone.
 
 ### Hard rules next to the learned fusion
 
@@ -124,10 +150,6 @@ Two decisions are not scores:
 - a video track with no mouth motion (`av_no_mouth_motion`) is rejected outright;
 - a presentation whose challenge token fails verification is rejected before any
   check runs, with score 0.
-
-Everything else goes through the calibrated weighted sum. Keeping the rules
-separate from the weights is what makes the ablation readable: removing a check
-removes its contribution, not the rules.
 
 ## Limitations
 

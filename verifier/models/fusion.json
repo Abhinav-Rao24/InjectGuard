@@ -4,19 +4,23 @@
   "av_agreement",
   "attestation",
   "artifact",
-  "recapture"
+  "recapture",
+  "boundary",
+  "compression"
  ],
  "weights": [
-  0.41102815239089385,
+  0.29346210825781666,
+  0.2900445527433374,
   0.0,
-  0.5781964788902193,
   0.0,
-  0.22011513834510535
+  1.0661993407496635,
+  1.3732983653855508,
+  0.0
  ],
- "bias": -3.1209612372598277,
- "t_accept": 0.1621,
- "t_reject": 0.0447,
- "n_genuine": 7,
- "n_attack": 25,
+ "bias": -4.364355016650642,
+ "t_accept": 0.5385,
+ "t_reject": 0.0036,
+ "n_genuine": 20,
+ "n_attack": 23,
  "calibration_split": "calib"
 }

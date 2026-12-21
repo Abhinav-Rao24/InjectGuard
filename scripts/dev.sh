@@ -20,7 +20,7 @@ up() {
       VERIFIER_TOKEN="$VERIFIER_TOKEN" \
       ORIGIN_ALLOWLIST="http://127.0.0.1:${CHALLENGE_ADDR##*:},http://localhost:${CHALLENGE_ADDR##*:}" \
       STATE_DIR=state \
-      ./bin/challenge-service --listen "$CHALLENGE_ADDR" > logs/challenge.log 2>&1 & )
+      setsid ./bin/challenge-service --listen "$CHALLENGE_ADDR" > logs/challenge.log 2>&1 < /dev/null & )
   ( cd "$ROOT/verifier" && VERIFIER_TOKEN="$VERIFIER_TOKEN" \
       CHALLENGE_BASE="http://$CHALLENGE_ADDR" \
       VOSK_MODEL_PATH="$ROOT/vendor/vosk-model-small-en-us-0.15" \
@@ -31,12 +31,14 @@ up() {
       COMPRESSION_MODEL="$ROOT/verifier/models/compression_lr.json" \
       ALLOWED_ORIGINS="http://127.0.0.1:${CHALLENGE_ADDR##*:}" \
       "$ROOT/.venv/bin/python" -m uvicorn app:app --host 127.0.0.1 --port "${VERIFIER_ADDR##*:}" \
-      > "$ROOT/logs/verifier.log" 2>&1 & )
+      > "$ROOT/logs/verifier.log" 2>&1 < /dev/null & )
 }
 
 down() {
-  pkill -f 'challenge-service --listen' 2>/dev/null || true
-  pkill -f 'uvicorn app:app' 2>/dev/null || true
+  # Bracket the first character so the pattern does not match this script's own
+  # command line, which is what killed the previous version of this helper.
+  pkill -f '[c]hallenge-service --listen' 2>/dev/null || true
+  pkill -f '[u]vicorn app:app' 2>/dev/null || true
 }
 
 wait_ready() {

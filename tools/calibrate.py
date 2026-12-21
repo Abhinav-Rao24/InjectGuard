@@ -83,7 +83,11 @@ def main(argv: list[str]) -> int:
 
     p_gen = 1.0 / (1.0 + np.exp(-(np.asarray(genuine) @ w + b)))
     p_atk = 1.0 / (1.0 + np.exp(-(np.asarray(attacks) @ w + b)))
-    t_accept = float(np.quantile(p_gen, 0.01))
+    # Operating point at the 10th percentile of genuine calibration scores.
+    # A 1% target needs hundreds of genuine presentations to estimate; with a few
+    # dozen the 1st percentile is just the smallest sample and it swings wildly.
+    # The evaluation reports APCER at this point and the BPCER it actually achieves.
+    t_accept = float(np.quantile(p_gen, 0.10))
     # Reject threshold at the 10th percentile of attack scores: an obvious attack
     # should be rejected, not sent back for a retry. The band between the two
     # thresholds is the abstain region.

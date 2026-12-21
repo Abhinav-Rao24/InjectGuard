@@ -48,8 +48,24 @@ def main() -> int:
     cache = json.loads(CACHE.read_text())
     splits = json.loads((ROOT / "media" / "splits.json").read_text())
 
+    from checks.artifact import video_features
+    from media import extract_frames
+
     def real(names):
-        return [cache[n] for n in names if n in cache]
+        out = []
+        for n in names:
+            if n in cache:
+                out.append(cache[n])
+                continue
+            clip = ROOT / "media" / "real" / n
+            if not clip.exists():
+                continue
+            frames = extract_frames(clip, Path("/tmp/logo") / clip.stem, fps=10.0, size=(256, 256))
+            feats = video_features(frames)
+            cache[n] = feats
+            CACHE.write_text(json.dumps(cache, indent=1))
+            out.append(feats)
+        return out
 
     def fake(gen):
         return [v for k, v in cache.items() if k.startswith(gen)]

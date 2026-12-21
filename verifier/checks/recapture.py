@@ -93,7 +93,7 @@ def frame_features(path: Path) -> dict:
 
 
 def video_features(frames: list[Path]) -> dict:
-    rows = [frame_features(p) for p in frames[::2]]
+    rows = [frame_features(p) for p in frames[::4][:24]]
     return {k: float(np.mean([r[k] for r in rows])) for k in FEATURES}
 
 

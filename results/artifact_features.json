@@ -470,5 +470,101 @@
   "noise_residual": 0.009853645227849483,
   "edge_density": 0.06522115071614583,
   "temporal_noise": 0.0025673100925119154
+ },
+ "real_66.mp4": {
+  "hf_ratio": 0.8702327603617565,
+  "blockiness": 1.045206145806746,
+  "chroma_var": 0.3552628982918828,
+  "noise_residual": 0.011948836120692167,
+  "edge_density": 0.03865328702059659,
+  "temporal_noise": 0.00034369465720374137
+ },
+ "real_70.mp4": {
+  "hf_ratio": 0.5481541194380972,
+  "blockiness": 1.0080740668556907,
+  "chroma_var": 0.28858469893654504,
+  "noise_residual": 0.009119473567063158,
+  "edge_density": 0.03820107199928977,
+  "temporal_noise": 9.73061250988394e-05
+ },
+ "real_71.mp4": {
+  "hf_ratio": 0.6588265631379348,
+  "blockiness": 1.0568023186463575,
+  "chroma_var": 0.09979321696847497,
+  "noise_residual": 0.0037932851208517184,
+  "edge_density": 0.007105900691105769,
+  "temporal_noise": 0.0
+ },
+ "real_73.mp4": {
+  "hf_ratio": 0.9220057037361871,
+  "blockiness": 1.0427035590012868,
+  "chroma_var": 0.34881173815164307,
+  "noise_residual": 0.009946010541170835,
+  "edge_density": 0.048413594563802086,
+  "temporal_noise": 0.00047501331282546745
+ },
+ "real_75.mp4": {
+  "hf_ratio": 0.4529348684328132,
+  "blockiness": 1.0303545648401433,
+  "chroma_var": 0.350340915250147,
+  "noise_residual": 0.00831196808510206,
+  "edge_density": 0.05223499644886364,
+  "temporal_noise": 0.002713884816890081
+ },
+ "real_76.mp4": {
+  "hf_ratio": 0.9315436255229804,
+  "blockiness": 1.0361023966003866,
+  "chroma_var": 0.329083410151074,
+  "noise_residual": 0.011390527819885927,
+  "edge_density": 0.061505485983455885,
+  "temporal_noise": 0.00013500844781649194
+ },
+ "real_77.mp4": {
+  "hf_ratio": 0.47165022849700394,
+  "blockiness": 1.0542756535790183,
+  "chroma_var": 0.34557760269800286,
+  "noise_residual": 0.008066915991631422,
+  "edge_density": 0.04956748268821023,
+  "temporal_noise": 0.0011327094135565622
+ },
+ "real_79.mp4": {
+  "hf_ratio": 0.5402931240396632,
+  "blockiness": 1.0561468253533046,
+  "chroma_var": 0.29006834470045306,
+  "noise_residual": 0.009851900783057014,
+  "edge_density": 0.0632311503092448,
+  "temporal_noise": 0.0004635903147842597
+ },
+ "real_80.mp4": {
+  "hf_ratio": 1.5551721610848885,
+  "blockiness": 1.0376665741205215,
+  "chroma_var": 0.29631672219538396,
+  "noise_residual": 0.009603498037904501,
+  "edge_density": 0.07212575276692708,
+  "temporal_noise": 0.0007073927740946048
+ },
+ "real_81.mp4": {
+  "hf_ratio": 1.0728335034510121,
+  "blockiness": 1.0228165090084076,
+  "chroma_var": 0.30038960347482313,
+  "noise_residual": 0.00935529388620385,
+  "edge_density": 0.05667768205915179,
+  "temporal_noise": 0.0004929724775138312
+ },
+ "real_82.mp4": {
+  "hf_ratio": 0.48054259278179534,
+  "blockiness": 1.0299136638641357,
+  "chroma_var": 0.3255139906038638,
+  "noise_residual": 0.008570793846791441,
+  "edge_density": 0.055909590287642044,
+  "temporal_noise": 0.00039024857396725566
+ },
+ "real_83.mp4": {
+  "hf_ratio": 0.45000108913010445,
+  "blockiness": 1.0338399963719505,
+  "chroma_var": 0.34544819605824373,
+  "noise_residual": 0.008386161078565888,
+  "edge_density": 0.05568913051060268,
+  "temporal_noise": 0.0007161982180800156
  }
 }
