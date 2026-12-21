@@ -28,10 +28,26 @@ def _log(msg: str) -> None:
     print(msg, flush=True)
 
 
+CACHE_DIR = Path("/tmp/sbc-media-cache")
+
+
 def build_media(scenario: str, clip: Path, phrase: str, work: Path, donor: Path | None = None) -> tuple[Path, Path]:
+    """Built media is cached by scenario, clip and phrase.
+
+    The same clip answers the same phrase in many runs (calibration and test both
+    draw from one pool), so rebuilding the Y4M and WAV every time was pure waste on
+    a single core.
+    """
+    import hashlib
+
+    key = hashlib.sha256(f"{scenario}|{clip.name}|{phrase}|{donor}".encode()).hexdigest()[:16]
+    cached = CACHE_DIR / key
+    if (cached / "v.y4m").exists() and (cached / "a.wav").exists():
+        return cached / "v.y4m", cached / "a.wav"
+    work = cached
     work.mkdir(parents=True, exist_ok=True)
-    y4m = work / f"{scenario}.y4m"
-    wav = work / f"{scenario}.wav"
+    y4m = work / "v.y4m"
+    wav = work / "a.wav"
     seconds = 5.0
     if scenario == "bona_fide":
         M.to_y4m(clip, y4m, seconds)

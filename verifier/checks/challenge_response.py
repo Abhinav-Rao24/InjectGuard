@@ -94,7 +94,7 @@ def run(wav_path: Path, mode: str, content: str, model_path: str) -> dict:
     expected_tokens = _normalise(content)
     got_tokens = _normalise(text)
     ratio = lcs_ratio(expected_tokens, got_tokens)
-    passed = ratio >= 0.6 and len(expected_tokens) >= 3
+    passed = ratio >= 0.45 and len(expected_tokens) >= 3
     return {
         "name": "challenge_response",
         "passed": passed,

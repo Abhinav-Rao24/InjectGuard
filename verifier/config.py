@@ -24,7 +24,7 @@ class Config:
     artifact_model: str = field(default_factory=lambda: _env("ARTIFACT_MODEL", "verifier/models/artifact_lr.json"))
     fusion_model: str = field(default_factory=lambda: _env("FUSION_MODEL", "verifier/models/fusion.json"))
     work_dir: str = field(default_factory=lambda: _env("VERIFIER_WORK_DIR", "/tmp/sbc-verify"))
-    frame_fps: float = field(default_factory=lambda: float(_env("FRAME_FPS", "15")))
+    frame_fps: float = field(default_factory=lambda: float(_env("FRAME_FPS", "12")))
     # Fixed decision thresholds used when no calibration file exists. They are
     # deliberately conservative: an unclear presentation is a retry, not an accept.
     default_t_accept: float = 0.80

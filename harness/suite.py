@@ -57,7 +57,10 @@ def plan(split: str, limit: int | None, classes: list[str], seed: int = 11) -> l
                     pool.extend(fake_clips(gen))
                 if not pool:
                     continue
-                jobs.append({"scenario": cls, "clip": rng.choice(pool), "is_fake_media": True})
+                # Cycle through the generator pool so consecutive clips do not
+                # collapse onto the same generated file (which would silently
+                # shrink the class).
+                jobs.append({"scenario": cls, "clip": pool[idx % len(pool)], "is_fake_media": True})
                 continue
             donor = reals[(idx + 3) % len(reals)]
             jobs.append({"scenario": cls, "clip": clip, "donor": donor})
