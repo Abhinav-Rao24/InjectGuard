@@ -36,7 +36,7 @@ def _native(obj):
     return obj
 
 
-app = FastAPI(title="session-bound-capture verifier", version="0.1.0")
+app = FastAPI(title="InjectGuard verifier", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(CONFIG.allowed_origins),

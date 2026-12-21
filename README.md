@@ -10,7 +10,7 @@ touched a sensor.
 
 InjectGuard treats the capture pipeline as the thing to defend. A server issues a
 single-use challenge bound to the session, the origin and a device credential; the
-user answers it out loud; and the verifier decides from four independent signals
+user answers it out loud; and the verifier decides from six independent signals
 whether what arrived is a live person answering this challenge right now. When the
 evidence is thin it abstains and asks for a retry, because a confident wrong
 accept is the failure that becomes a fraud case.
@@ -27,7 +27,7 @@ commands that produced them are in the README and the harness is one command.
 | --- | --- | --- |
 | `challenge-service/` | Go | issues Ed25519-signed, single-use challenges bound to session, origin, nonce and device credential; enforces TTL, frame-clock chain and replay rejection; writes the decision audit log |
 | `capture-client/` | TypeScript, React | WebCrypto device credential, `getUserMedia`, a real loopback `RTCPeerConnection` for DTLS and RTP evidence, frame-timing capture, one synchronised audio-video recording |
-| `verifier/` | Python, FastAPI | four independent checks, calibrated fusion, abstain band, reason codes |
+| `verifier/` | Python, FastAPI | six scored checks plus one diagnostic, calibrated fusion, abstain band, reason codes |
 | `harness/` | Python, Node | builds each attack class, drives a real Chromium capture device, collects verdicts |
 | `tools/` | Python | corpus transcription, split construction, artifact training, fusion calibration, evaluation, and the experiments that failed |
 
@@ -73,33 +73,58 @@ the challenge and the binding carry the weight and the classifiers are secondary
 
 Every row below is a real capture in a real browser through the harness, scored by
 `tools/evaluate.py` from `results/test.jsonl`. Fusion was calibrated on a disjoint
-split with 20 genuine and 23 attack presentations; the artifact, recapture, boundary
-and compression models were trained on a third split. No clip used to train anything
-is evaluated.
+split of 25 genuine and 150 attack presentations; the artifact, recapture and
+boundary models were trained on a third split. No clip used to train anything is
+evaluated.
 
 | attack class | n | APCER (accepted) | 95% CI | abstain |
 | --- | --- | --- | --- | --- |
-| replay of a prior session | 10 | 0.0% | [0.0, 0.0] | 100.0% |
-| lip-synced synthesis | 10 | 0.0% | [0.0, 0.0] | 100.0% |
-| audio injection (still frame + TTS) | 7 | 0.0% | [0.0, 0.0] | 0.0% |
-| screen recapture | 10 | 10.0% | [0.0, 30.0] | 30.0% |
-| virtual-camera re-encode | 10 | 80.0% | [50.0, 100.0] | 20.0% |
-| face swap | 10 | 60.0% | [30.0, 90.0] | 40.0% |
+| replay of a prior session | 25 | 0.0% | [0.0, 0.0] | 100.0% |
+| lip-synced synthesis | 25 | 4.0% | [0.0, 12.0] | 80.0% |
+| audio injection (still frame + TTS) | 25 | 0.0% | [0.0, 0.0] | 0.0% |
+| screen recapture | 25 | 8.0% | [0.0, 20.0] | 72.0% |
+| face swap | 25 | 92.0% | [80.0, 100.0] | 8.0% |
+| virtual-camera re-encode | 25 | 92.0% | [80.0, 100.0] | 4.0% |
 
-Genuine presentations: 10. **BPCER 40.0%**,
-genuine abstention 40.0%. Operating point:
-accept at 0.538, reject below 0.004.
-Decision latency: median 6337 ms, 95th
-percentile 7822 ms on one core with no GPU.
+Genuine presentations: 25. **BPCER 8.0%**, genuine abstention 8.0%. Operating
+point: accept at 0.108, reject below 0.007. Decision latency: median 4498 ms,
+95th percentile 5682 ms on one core with no GPU.
 
-The 40% BPCER is the most important number in this table and it is not good. Four of
-ten genuine presentations were not accepted. The cause is visible in the data: the
-fused score for genuine clips in the test split sits below the operating point that
-the 10th percentile of the calibration genuine scores produced, because twenty
-calibration presentations from one clip pool are not a reliable estimate of the
-score distribution of ten presentations from another. This is a calibration-sample
-problem, not a detection failure, and the fix is more genuine presentations per
-split, not a lower threshold.
+Read the two halves of that table together. The session-bound checks do their job:
+replay never gets in, lip-sync is accepted 4% of the time and abstains 80% of the
+time, audio injection is rejected outright, screen recapture is accepted 8% of the
+time. The two classes that defeat the system are the ones with no session and no
+camera in them at all: a face swapped onto a real recording is accepted 92% of the
+time, and a virtual camera replaying a re-encoded file is accepted 92% of the time.
+
+That is a change from the previous run, where face swap sat at 60% and re-encode at
+80%, and the reason is the operating point, not a regression in the checks. The
+previous threshold was the 10th percentile of a 20-presentation calibration sample
+and landed at 0.538; the threshold now comes from repeated resplits at a stated
+BPCER target and lands at 0.108. Lowering the bar that far lets the hard classes
+through. Both numbers are honest; they are different points on one curve, and the
+curve is below.
+
+### Trade curve
+
+The operating point is a policy decision, so here is what the alternatives cost.
+Each row re-sets the accept threshold to a stated BPCER target on this split's
+genuine presentations and reads the pooled attack accept rate at that threshold
+(`results/summary.json`, `trade_curve`):
+
+| BPCER target | accept threshold | pooled attack accept rate |
+| --- | --- | --- |
+| 5% | 0.113 | 32.0% |
+| 10% | 0.138 | 30.0% |
+| 20% | 0.152 | 24.7% |
+| 40% | 0.184 | 18.7% |
+
+The trade is shallow on the attack side and steep on the genuine side: moving from
+a 5% to a 40% BPCER target buys 13 points of pooled APCER and costs 35 points of
+genuine acceptance. That asymmetry is the finding. The fused score separates
+replay, lip-sync and recapture cleanly, and does not separate face swap or
+re-encode at any threshold in this range, so raising the bar mostly turns away real
+people.
 
 ### How the operating point is chosen
 
@@ -110,6 +135,13 @@ the stated BPCER target is read off those pooled held-out scores. The threshold
 stored in the model is the smallest across resplits, so the target holds in the
 worst resplit rather than on average. `tools/calibrate.py` prints the spread and
 writes it into `verifier/models/fusion.json`.
+
+Measured on the calibration split: the threshold spread across resplits is
+0.108 / 0.149 / 0.162 (minimum / median / maximum, standard deviation 0.011), the
+cross-validated BPCER is 5.2% on average and 12% in the worst resplit, and the
+cross-validated pooled APCER at the chosen threshold is 43.8% on average. The
+chosen threshold is the minimum of that spread, and on the held-out test split it
+delivers the 8.0% BPCER in the table above.
 
 Two things about this are worth stating plainly:
 
@@ -124,32 +156,39 @@ Two things about this are worth stating plainly:
 
 ### Ablation
 
-Fusion with one check removed, threshold re-set to 1% BPCER on genuine
+Fusion with one check removed, threshold re-set to 10% BPCER on genuine
 presentations:
 
 | removed check | replay of a prior session | lip-synced synthesis | audio injection | screen recapture | virtual-camera re-encode | face swap |
 | --- | --- | --- | --- | --- | --- | --- |
-| challenge_response | 70.0% | 100.0% | 0.0% | 10.0% | 80.0% | 100.0% |
-| av_agreement | 0.0% | 0.0% | 0.0% | 10.0% | 80.0% | 80.0% |
-| attestation | 0.0% | 50.0% | 0.0% | 10.0% | 80.0% | 100.0% |
-| artifact | 0.0% | 50.0% | 0.0% | 10.0% | 80.0% | 100.0% |
-| recapture | 0.0% | 20.0% | 0.0% | 90.0% | 100.0% | 90.0% |
-| boundary | 20.0% | 20.0% | 0.0% | 20.0% | 80.0% | 90.0% |
-| compression | 0.0% | 50.0% | 0.0% | 10.0% | 80.0% | 100.0% |
+| challenge_response | 0.0% | 20.0% | 0.0% | 4.0% | 68.0% | 88.0% |
+| av_agreement | 0.0% | 0.0% | 0.0% | 8.0% | 84.0% | 88.0% |
+| attestation | 0.0% | 0.0% | 0.0% | 8.0% | 84.0% | 88.0% |
+| artifact | 0.0% | 0.0% | 0.0% | 8.0% | 80.0% | 88.0% |
+| recapture | 0.0% | 0.0% | 0.0% | 92.0% | 80.0% | 96.0% |
+| boundary | 0.0% | 0.0% | 0.0% | 4.0% | 84.0% | 84.0% |
 
 Reading it:
 
-- **Challenge-response carries replay and lip-sync.** Without it both go to 100%
-  accepted. The freshness invariant is doing the work, not a classifier.
-- **Screen recapture is caught by the dedicated detector** (10% accepted, 30%
-  abstained). This is the check the previous iteration was missing.
-- **Face swap is halved** by the boundary check (60% accepted, down from 80%), and
-  the rest is the classical swap leaving too little seam for a hand-built feature.
+- **Challenge-response carries lip-sync.** Remove it and lip-synced synthesis goes
+  from 4% to 20% accepted. Replay stays at zero in every row because the replay
+  attack reuses an expired token, which the service rejects before any check runs.
+- **Screen recapture is caught by the dedicated detector.** Remove it and the class
+  goes from 8% to 92% accepted. This is the clearest single-check result in the
+  table.
 - **Audio injection is caught by a decisive rule**, not a weight: a video track with
-  no mouth motion is a still image and is rejected outright.
-- **Virtual-camera re-encode is still 80% accepted.** The compression-history check
-  carries zero weight because on calibration data it fired on genuine clips as often
-  as on re-encoded ones. This remains the open class.
+  no mouth motion is a still image and is rejected outright, so it stays at 0% in
+  every ablation row.
+- **The boundary check does not earn its place at this operating point.** Removing
+  it makes face swap slightly easier to catch (84% accepted against 92%) and
+  re-encode slightly harder (84% against 92%). At 25 presentations per class those
+  differences sit inside the confidence interval, which is the honest way to say
+  it: on this data the check is not doing measurable work. It is kept because it is
+  the only check aimed at the swap seam at all, and dropping it should be decided on
+  more data, not less.
+- **Face swap and virtual-camera re-encode are the open classes.** No combination of
+  the six checks separates them from genuine presentations at a threshold that also
+  accepts real people, and the limitations list says why.
 
 ### Passive artifact model, pooled versus leave-one-generator-out
 
@@ -176,18 +215,43 @@ Two decisions are not scores:
 - a presentation whose challenge token fails verification is rejected before any
   check runs, with score 0.
 
+### The check that was dropped
+
+Compression history is still computed and still returned in the verdict, marked
+`diagnostic: true`, but it carries no weight in the fused score. On the calibration
+split its score distributions for re-encoded captures and genuine captures overlap
+completely, so a weight fitted on it was fitting noise: it had already gone to zero
+in the previous run, and this run removes it from the model rather than carrying a
+check that pretends to work.
+
+The class it was aimed at stays open, and the reason is structural. A virtual camera
+can be configured to match the encoder profile of a real one, and a re-encode can be
+done at the quality a webcam produces. There is no bitstream property that
+distinguishes "encoded once by a camera" from "encoded once by ffmpeg to look like a
+camera" that does not also appear in some genuine capture. The signal is weak by
+construction, so the honest answer is to report the class as undetected and say what
+would actually catch it: attestation from a device that cannot be emulated, which
+needs a real camera and a real driver to test.
+
 ## Limitations
 
 These are the honest edges of the work, in order of how much they matter.
 
-1. **No camera on the build machine.** Every presentation, genuine and attack,
+1. **Face swap and virtual-camera re-encode are not detected at this operating
+   point.** They are accepted 92% of the time each. The threshold that would catch
+   them turns away 40% of real people, which is not a trade a national system can
+   make. Face swap here is the classical alignment-and-blend attack, so a neural
+   swap would be harder still; re-encode is undetectable by construction without
+   device attestation, as "The check that was dropped" explains. These two classes
+   are the reason this is a research prototype and not a deployed verifier.
+2. **No camera on the build machine.** Every presentation, genuine and attack,
    arrives through Chromium's file-backed capture device. The attestation check
    therefore fires on both classes: it reports a real signal (the device label is
    the media path) but it cannot separate classes here, and the fusion gives it
    zero weight as a result. Testing it properly needs the same harness run on a
    laptop with a webcam and a real virtual-camera driver (OBS, ManyCam), which is
    a day of work and no new code.
-2. **The audio-visual check does not work on this corpus.** Genuine clips score
+3. **The audio-visual check does not work on this corpus.** Genuine clips score
    between -0.1 and 0.45 correlation; generated clips overlap that range. Four
    estimators were tried and recorded in `tools/experiment_*.py`: frame
    differencing, dense optical flow, mouth-darkness, speech-band envelope, a
@@ -198,26 +262,26 @@ These are the honest edges of the work, in order of how much they matter.
    audio-driven mouth motion while real speakers move their heads. Fixing this
    needs a corpus without music and a landmark-tracked, head-pose-compensated ROI,
    not a different threshold.
-3. **Sample size.** 74 corpus clips qualify for a checkable phrase, split 24/25/25.
+4. **Sample size.** 74 corpus clips qualify for a checkable phrase, split 24/25/25.
    Confidence intervals are correspondingly wide. The operating point is built to a
    10% BPCER target, not the 1% figure the brief quotes, because with 25 genuine
    calibration presentations a 1% target puts the threshold at the single lowest
    score in the split and it moves with every resplit. Reaching 1% honestly needs
    roughly an order of magnitude more genuine presentations, which at this corpus
    size means more subjects rather than more clips from the same subjects.
-4. **Alignment window.** The brief specifies +/-120 ms. The implementation searches
+5. **Alignment window.** The brief specifies +/-120 ms. The implementation searches
    +/-200 ms because corpus clips carry an intrinsic audio/video offset of up to
    200 ms; tightening the window rejects genuine clips.
-5. **Challenge content is a phrase from the clip's own transcript, not a random
+6. **Challenge content is a phrase from the clip's own transcript, not a random
    six-digit string.** Digit mode is implemented and tested at the protocol level,
    but a corpus clip cannot answer a random digit string, so the evaluation runs in
    phrase mode. Live use should run digit mode, which is the default.
-6. **Attacks are partly simulated.** Screen recapture is a physical simulation
+7. **Attacks are partly simulated.** Screen recapture is a physical simulation
    (perspective, moire, blur, sensor noise, vignette), not a phone filming a
    laptop. Face swap is classical alignment and blending, not a neural swap.
    Lip-sync uses real generator output from a public benchmark rather than a fresh
    generation of the issued phrase.
-7. **Audio injection is a still image plus synthetic speech.** The class is
+8. **Audio injection is a still image plus synthetic speech.** The class is
    caught by the no-mouth-motion rule, which means it is caught by the construction
    of the attack, not by a learned signal. A better attack would animate the mouth
    from the injected audio; the corpus has no such sample, so the class is reported
@@ -249,12 +313,16 @@ scripts/dev.sh restart          # challenge service on :8090, verifier on :8000
 # 2. one scenario end to end
 .venv/bin/python -m harness.run --scenario bona_fide --clip media/real/real_1.mp4
 
-# 3. the whole evaluation
-.venv/bin/python -m harness.suite --split calib --out results/calib.jsonl
+# 3. the whole evaluation, 25 presentations per class in each split
+.venv/bin/python -m harness.suite --split calib --target-per-class 25 --out results/calib.jsonl
 .venv/bin/python tools/calibrate.py calib
-.venv/bin/python -m harness.suite --split test --out results/test.jsonl
+.venv/bin/python -m harness.suite --split test --target-per-class 25 --out results/test.jsonl
 .venv/bin/python tools/evaluate.py test
 ```
+
+`scripts/run-splits.sh` runs step 3 in the right order and loops the suite until
+every class reaches its target, which is how the numbers in this README were
+produced: on one core, a suite run is about 20 seconds per presentation.
 
 `docker-compose.yml` is written and **not executed** on this machine: there is no
 Docker daemon here. It is the deployment path, and it is marked as untested rather
@@ -264,7 +332,7 @@ than presented as working.
 
 ```bash
 (cd challenge-service && go test ./...)      # 14 tests: binding, replay, expiry, origin, credential, nonce, clock
-(cd verifier && ../.venv/bin/python -m pytest)  # 10 tests: digits, coverage, abstention, fusion, reason codes
+(cd verifier && ../.venv/bin/python -m pytest)  # 13 tests: digits, coverage, abstention, fusion, reason codes, operating-point selection
 ```
 
 ## Repository layout

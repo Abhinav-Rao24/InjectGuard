@@ -12,3 +12,4 @@ logs/
 logs/
 venv-mp/
 logs/
+bin/challenge-service

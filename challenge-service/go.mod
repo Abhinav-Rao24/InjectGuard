@@ -1,4 +1,4 @@
-module github.com/Abhinav-Rao24/session-bound-capture/challenge-service
+module github.com/Abhinav-Rao24/InjectGuard/challenge-service
 
 go 1.26.6
 
