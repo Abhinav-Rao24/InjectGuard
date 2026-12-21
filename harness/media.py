@@ -123,6 +123,19 @@ def face_swap(src: Path, donor: Path, out_y4m: Path, out_wav: Path, seconds: flo
     cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
     donor_img = cv2.imread(str(donor))
     if donor_img is None:
+        # A video donor: take its first frame with a face in it.
+        cap = cv2.VideoCapture(str(donor))
+        donor_img = None
+        for _ in range(60):
+            ok, frame = cap.read()
+            if not ok:
+                break
+            donor_img = frame
+            if len(cascade.detectMultiScale(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), 1.1, 5,
+                                            minSize=(60, 60))) > 0:
+                break
+        cap.release()
+    if donor_img is None:
         raise RuntimeError(f"donor unreadable: {donor}")
     donor_faces = cascade.detectMultiScale(cv2.cvtColor(donor_img, cv2.COLOR_BGR2GRAY), 1.1, 5, minSize=(60, 60))
     if len(donor_faces) == 0:

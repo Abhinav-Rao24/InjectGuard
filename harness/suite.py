@@ -97,7 +97,11 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if ran >= args.max_runs or time.time() - started > args.budget_seconds:
             break
-        record = run_one(job["scenario"], job["clip"], client, job.get("donor"))
+        try:
+            record = run_one(job["scenario"], job["clip"], client, job.get("donor"))
+        except Exception as exc:  # one broken scenario must not stop the suite
+            record = {"scenario": job["scenario"], "clip": str(job["clip"]),
+                      "verdict": {"error": f"{type(exc).__name__}: {exc}"}, "browser_errors": []}
         record["split"] = args.split
         record["fake_media"] = bool(job.get("is_fake_media", False))
         record["ts"] = int(time.time())

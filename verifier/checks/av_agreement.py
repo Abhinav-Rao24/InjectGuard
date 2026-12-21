@@ -71,11 +71,13 @@ def _mouth_series(frames: list[Path], detect_every: int = 30) -> tuple[np.ndarra
             continue
         x, y, w, h = box
         boxes.append({"x": int(x), "y": int(y), "w": int(w), "h": int(h)})
-        roi = img[int(y + 0.62 * h): int(y + h), int(x + 0.18 * w): int(x + 0.82 * w)]
-        roi = roi.astype(np.float32)
+        roi = img[int(y + 0.60 * h): int(y + h), int(x + 0.20 * w): int(x + 0.80 * w)]
         if prev is not None and prev.shape == roi.shape and roi.size:
-            diff = np.abs(roi - prev)
-            energy.append(float(diff.mean()) / (float(roi.mean()) + 1e-6))
+            # Dense optical flow rather than a raw frame difference: it measures
+            # how the mouth surface moves, not how the exposure drifts.
+            flow = cv2.calcOpticalFlowFarneback(prev, roi, None, 0.5, 3, 15, 3, 5, 1.2, 0)
+            mag = np.sqrt(flow[..., 0] ** 2 + flow[..., 1] ** 2)
+            energy.append(float(mag.mean()) / (float(roi.mean()) + 1e-6))
         else:
             energy.append(0.0)
         prev = roi

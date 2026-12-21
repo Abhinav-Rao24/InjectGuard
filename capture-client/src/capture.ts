@@ -73,7 +73,7 @@ async function loopback(stream: MediaStream): Promise<WebRtcReport> {
   let inboundVideo: Record<string, unknown> = {};
   let dtlsState = '';
   for (let attempt = 0; attempt < 20; attempt++) {
-    const snap = await pc1.getStats();
+    const snap = await pc2.getStats();
     snap.forEach((r) => {
       const row = r as unknown as Record<string, unknown>;
       if (r.type === 'inbound-rtp' && row.kind === 'video') inboundVideo = row;
@@ -83,7 +83,8 @@ async function loopback(stream: MediaStream): Promise<WebRtcReport> {
     if (Number(inboundVideo.framesReceived ?? 0) > 0) break;
     await sleep(100);
   }
-  const stats = await pc1.getStats();
+  // Inbound RTP counters live on the receiving side of the loopback.
+  const stats = await pc2.getStats();
   stats.forEach((r) => {
     if (r.type === 'inbound-rtp') {
       const row = r as unknown as Record<string, unknown>;
