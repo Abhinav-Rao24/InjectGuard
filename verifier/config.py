@@ -24,6 +24,8 @@ class Config:
     artifact_model: str = field(default_factory=lambda: _env("ARTIFACT_MODEL", "verifier/models/artifact_lr.json"))
     fusion_model: str = field(default_factory=lambda: _env("FUSION_MODEL", "verifier/models/fusion.json"))
     recapture_model: str = field(default_factory=lambda: _env("RECAPTURE_MODEL", "verifier/models/recapture_lr.json"))
+    boundary_model: str = field(default_factory=lambda: _env("BOUNDARY_MODEL", "verifier/models/boundary_lr.json"))
+    compression_model: str = field(default_factory=lambda: _env("COMPRESSION_MODEL", "verifier/models/compression_lr.json"))
     work_dir: str = field(default_factory=lambda: _env("VERIFIER_WORK_DIR", "/tmp/sbc-verify"))
     frame_fps: float = field(default_factory=lambda: float(_env("FRAME_FPS", "12")))
     # Fixed decision thresholds used when no calibration file exists. They are

@@ -1,0 +1,288 @@
+{
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_1.mp4:genuine": {
+  "noise_ratio": 1.035772681236267,
+  "block_ratio": 0.9999989134438915,
+  "chroma_ratio": 1.4014639854431152,
+  "edge_ratio": 0.3784545329770142
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_1.mp4:swap": {
+  "noise_ratio": 1.165622353553772,
+  "block_ratio": 0.9999988819694922,
+  "chroma_ratio": 1.4373300075531006,
+  "edge_ratio": 0.758188812084928
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_2.mp4:genuine": {
+  "noise_ratio": 1.6600350141525269,
+  "block_ratio": 0.9999990476680884,
+  "chroma_ratio": 0.7823602855205536,
+  "edge_ratio": 1.2504259930972883
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_2.mp4:swap": {
+  "noise_ratio": 1.5520589351654053,
+  "block_ratio": 0.9999990389228073,
+  "chroma_ratio": 1.0991989970207214,
+  "edge_ratio": 1.3843933083232247
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_22.mp4:genuine": {
+  "noise_ratio": 1.5409734845161438,
+  "block_ratio": 0.9999989975452412,
+  "chroma_ratio": 1.7014182806015015,
+  "edge_ratio": 1.62915338819822
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_22.mp4:swap": {
+  "noise_ratio": 1.5809139013290405,
+  "block_ratio": 0.9999989949165272,
+  "chroma_ratio": 1.6682788133621216,
+  "edge_ratio": 1.6821430797211772
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_25.mp4:genuine": {
+  "noise_ratio": 1.2537237405776978,
+  "block_ratio": 0.9999990056323027,
+  "chroma_ratio": 0.621934324502945,
+  "edge_ratio": 0.8669747831965822
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_25.mp4:swap": {
+  "noise_ratio": 1.7980562448501587,
+  "block_ratio": 0.9999990121193045,
+  "chroma_ratio": 1.2055214643478394,
+  "edge_ratio": 1.3531941993180654
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_29.mp4:genuine": {
+  "noise_ratio": 1.3233697414398193,
+  "block_ratio": 0.9999990027531238,
+  "chroma_ratio": 1.2133153676986694,
+  "edge_ratio": 1.1914782893071232
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_29.mp4:swap": {
+  "noise_ratio": 0.8670926690101624,
+  "block_ratio": 0.9999989958085715,
+  "chroma_ratio": 0.9123421609401703,
+  "edge_ratio": 0.8350306754397074
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_31.mp4:genuine": {
+  "noise_ratio": 0.48104558885097504,
+  "block_ratio": 0.9999990028515416,
+  "chroma_ratio": 0.7547376155853271,
+  "edge_ratio": 0.34793364142850025
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_31.mp4:swap": {
+  "noise_ratio": 1.2694590091705322,
+  "block_ratio": 0.9999990018525774,
+  "chroma_ratio": 1.2199625968933105,
+  "edge_ratio": 0.9335232295855539
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_32.mp4:genuine": {
+  "noise_ratio": 1.3207933902740479,
+  "block_ratio": 0.9999990561029989,
+  "chroma_ratio": 0.7861243486404419,
+  "edge_ratio": 1.0825895870890636
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_32.mp4:swap": {
+  "noise_ratio": 1.1028459072113037,
+  "block_ratio": 0.9999990335116519,
+  "chroma_ratio": 0.7828150391578674,
+  "edge_ratio": 0.9628254135208993
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_34.mp4:genuine": {
+  "noise_ratio": 1.245578408241272,
+  "block_ratio": 0.9999990211639271,
+  "chroma_ratio": 1.2017216086387634,
+  "edge_ratio": 1.1880342108431452
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_34.mp4:swap": {
+  "noise_ratio": 1.1774296164512634,
+  "block_ratio": 0.9999990180377338,
+  "chroma_ratio": 1.8484877943992615,
+  "edge_ratio": 1.112286682689146
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_36.mp4:genuine": {
+  "noise_ratio": 1.1468054056167603,
+  "block_ratio": 0.9999990527187121,
+  "chroma_ratio": 1.2613349556922913,
+  "edge_ratio": 0.5761840551200876
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_36.mp4:swap": {
+  "noise_ratio": 0.9464952349662781,
+  "block_ratio": 0.9999990337218911,
+  "chroma_ratio": 0.7901694774627686,
+  "edge_ratio": 0.3189788009181495
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_38.mp4:genuine": {
+  "noise_ratio": 1.4034826755523682,
+  "block_ratio": 0.9999990418331932,
+  "chroma_ratio": 1.6614042520523071,
+  "edge_ratio": 1.3678652053804088
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_38.mp4:swap": {
+  "noise_ratio": 1.0244187116622925,
+  "block_ratio": 0.9999990127941908,
+  "chroma_ratio": 2.20969295501709,
+  "edge_ratio": 1.0934966907108368
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_4.mp4:genuine": {
+  "noise_ratio": 0.6538888216018677,
+  "block_ratio": 0.9999989936945991,
+  "chroma_ratio": 1.1555249691009521,
+  "edge_ratio": 0.7530200227630092
+ },
+ "<module 'checks.boundary' from '/workspace/uidai-session-capture/verifier/checks/boundary.py'>:real_4.mp4:swap": {
+  "noise_ratio": 1.2957205176353455,
+  "block_ratio": 0.999998978836057,
+  "chroma_ratio": 0.6688498556613922,
+  "edge_ratio": 1.037303738867494
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_1.mp4:genuine": {
+  "hist_periodicity": 0.5310673028367924,
+  "hist_gap": 0.10032072364192739,
+  "grid_phase_ratio": 0.7814513274601528,
+  "dc_step": 0.003450668982363173,
+  "hf_ratio": 0.016489358485809395
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_1.mp4:reencode": {
+  "hist_periodicity": 0.48430547197089124,
+  "hist_gap": 0.054591049345417725,
+  "grid_phase_ratio": 0.7779590710997581,
+  "dc_step": 0.00300828370382078,
+  "hf_ratio": 0.01118672505253926
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_2.mp4:genuine": {
+  "hist_periodicity": 0.2697702392499139,
+  "hist_gap": 0.12613675176311356,
+  "grid_phase_ratio": 1.0630085468292236,
+  "dc_step": 0.005392156890593469,
+  "hf_ratio": 0.01674454938620329
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_2.mp4:reencode": {
+  "hist_periodicity": 0.2271520225625509,
+  "hist_gap": 0.13749584556468267,
+  "grid_phase_ratio": 1.053667839616537,
+  "dc_step": 0.005062883137725294,
+  "hf_ratio": 0.011742719856556505
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_22.mp4:genuine": {
+  "hist_periodicity": 0.7599915492551136,
+  "hist_gap": 0.012716956158787476,
+  "grid_phase_ratio": 0.9897410188402448,
+  "dc_step": 0.006213336916906493,
+  "hf_ratio": 0.07682041398116521
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_22.mp4:reencode": {
+  "hist_periodicity": 0.7685259742785746,
+  "hist_gap": 0.009048917796753955,
+  "grid_phase_ratio": 0.9813642911612988,
+  "dc_step": 0.00575483069405891,
+  "hf_ratio": 0.04674534825608134
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_25.mp4:genuine": {
+  "hist_periodicity": 0.20252923634861117,
+  "hist_gap": 0.16626160501777862,
+  "grid_phase_ratio": 1.0040631492932637,
+  "dc_step": 0.008390801337858042,
+  "hf_ratio": 0.01081779032635192
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_25.mp4:reencode": {
+  "hist_periodicity": 0.23205866478752352,
+  "hist_gap": 0.11363055380808465,
+  "grid_phase_ratio": 0.9985500127077103,
+  "dc_step": 0.008315220999065787,
+  "hf_ratio": 0.007626983075169846
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_29.mp4:genuine": {
+  "hist_periodicity": 0.27551239636162983,
+  "hist_gap": 0.24336719543597174,
+  "grid_phase_ratio": 0.9998651921749115,
+  "dc_step": 0.0028568901936523615,
+  "hf_ratio": 0.02823913414031267
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_29.mp4:reencode": {
+  "hist_periodicity": 0.28671571988005845,
+  "hist_gap": 0.21997003527428183,
+  "grid_phase_ratio": 0.9896909594535828,
+  "dc_step": 0.002771412895526737,
+  "hf_ratio": 0.015261713822837919
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_31.mp4:genuine": {
+  "hist_periodicity": 0.3748242573293485,
+  "hist_gap": 0.09340527325941986,
+  "grid_phase_ratio": 0.9839360756533486,
+  "dc_step": 0.003586374522585954,
+  "hf_ratio": 0.015173211161579405
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_31.mp4:reencode": {
+  "hist_periodicity": 0.22678693290960034,
+  "hist_gap": 0.1489609138320581,
+  "grid_phase_ratio": 0.9661816991865635,
+  "dc_step": 0.00314446295669768,
+  "hf_ratio": 0.011128158686915413
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_32.mp4:genuine": {
+  "hist_periodicity": 0.7182273834676574,
+  "hist_gap": 0.04591130472098518,
+  "grid_phase_ratio": 1.0617585728565853,
+  "dc_step": 0.002404809696599841,
+  "hf_ratio": 0.04166905636278292
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_32.mp4:reencode": {
+  "hist_periodicity": 0.6780113900766902,
+  "hist_gap": 0.016935831628358305,
+  "grid_phase_ratio": 1.0017281472682953,
+  "dc_step": 0.002266727082314901,
+  "hf_ratio": 0.016362229362130165
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_34.mp4:genuine": {
+  "hist_periodicity": 0.5683854121143757,
+  "hist_gap": 0.04326446559561495,
+  "grid_phase_ratio": 1.017469157775243,
+  "dc_step": 0.007680829795491364,
+  "hf_ratio": 0.02421270900716384
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_34.mp4:reencode": {
+  "hist_periodicity": 0.6300841492325425,
+  "hist_gap": 0.020843741464402203,
+  "grid_phase_ratio": 1.0063419565558434,
+  "dc_step": 0.007208350405562669,
+  "hf_ratio": 0.01754186098696664
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_36.mp4:genuine": {
+  "hist_periodicity": 0.22097279028561573,
+  "hist_gap": 0.2069649790095688,
+  "grid_phase_ratio": 1.039696799857276,
+  "dc_step": 0.004791235118838293,
+  "hf_ratio": 0.019787384197115898
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_36.mp4:reencode": {
+  "hist_periodicity": 0.20306461565636838,
+  "hist_gap": 0.21855954392210225,
+  "grid_phase_ratio": 1.0356542952358723,
+  "dc_step": 0.004458610783331096,
+  "hf_ratio": 0.012105972738936543
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_38.mp4:genuine": {
+  "hist_periodicity": 0.7667392009555668,
+  "hist_gap": 0.02820201780247639,
+  "grid_phase_ratio": 1.017434815565745,
+  "dc_step": 0.0049861978041008115,
+  "hf_ratio": 0.023560126312077045
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_38.mp4:reencode": {
+  "hist_periodicity": 0.7139979616088823,
+  "hist_gap": 0.020798548317145758,
+  "grid_phase_ratio": 1.0047013759613037,
+  "dc_step": 0.004362585372291505,
+  "hf_ratio": 0.012514892325270921
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_4.mp4:genuine": {
+  "hist_periodicity": 0.5666977906775025,
+  "hist_gap": 0.10038177042583545,
+  "grid_phase_ratio": 0.9476696093877156,
+  "dc_step": 0.003046747064217925,
+  "hf_ratio": 0.023434506356716157
+ },
+ "<module 'checks.compression' from '/workspace/uidai-session-capture/verifier/checks/compression.py'>:real_4.mp4:reencode": {
+  "hist_periodicity": 0.49794082684281615,
+  "hist_gap": 0.046614905227196454,
+  "grid_phase_ratio": 0.9317091293632984,
+  "dc_step": 0.0026734227867564186,
+  "hf_ratio": 0.011348479834850878
+ }
+}

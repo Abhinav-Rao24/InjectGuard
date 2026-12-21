@@ -20,7 +20,8 @@ import httpx
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from checks import artifact, attestation, av_agreement, challenge_response, fusion, recapture
+from checks import (artifact, attestation, av_agreement, boundary, challenge_response,
+                    compression, fusion, recapture)
 from config import CONFIG
 from media import MediaError, duration_seconds, extract_audio, extract_frames, probe
 
@@ -116,6 +117,8 @@ async def verify(metadata: str = Form(...), media: UploadFile = File(...)) -> di
                 checks["av_agreement"] = av_agreement.run(frames, wav, CONFIG.frame_fps)
                 checks["artifact"] = artifact.run(frames, CONFIG.artifact_model)
                 checks["recapture"] = recapture.run(frames, CONFIG.recapture_model)
+                checks["boundary"] = boundary.run(frames, CONFIG.boundary_model)
+                checks["compression"] = compression.run(frames, CONFIG.compression_model)
                 checks["attestation"] = attestation.run(meta)
                 checks["media"] = {
                     "duration_s": round(duration_seconds(info), 2),

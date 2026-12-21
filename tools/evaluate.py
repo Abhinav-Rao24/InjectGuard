@@ -22,7 +22,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-CHECKS = ["challenge_response", "av_agreement", "attestation", "artifact", "recapture"]
+CHECKS = ["challenge_response", "av_agreement", "attestation", "artifact",
+          "recapture", "boundary", "compression"]
 
 
 def logit(p: float) -> float:
