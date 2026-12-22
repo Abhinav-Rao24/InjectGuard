@@ -1,0 +1,355 @@
+{
+ "split": "test",
+ "n_genuine": 25,
+ "n_attack": 150,
+ "t_accept": 0.1084,
+ "t_reject": 0.0069,
+ "bpcer": 0.08,
+ "abstain_rate_genuine": 0.08,
+ "genuine_artifact_confidence_median": 1.0,
+ "artifact_mode_counts": {
+  "none": 175
+ },
+ "classes": {
+  "audio_injection": {
+   "n": 25,
+   "apcer_at_operating_point": 0.0,
+   "apcer_ci95": [
+    0.0,
+    0.0
+   ],
+   "abstain_rate": 0.0,
+   "median_score": 0.0069,
+   "artifact_confidence_median": 1.0,
+   "per_check": {
+    "challenge_response": {
+     "attack_score_median": 1.0,
+     "genuine_score_median": 0.867,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "av_agreement": {
+     "attack_score_median": 0.195,
+     "genuine_score_median": 0.264,
+     "attack_detect_rate_at_threshold": 0.24
+    },
+    "attestation": {
+     "attack_score_median": 0.8,
+     "genuine_score_median": 0.8,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "artifact": {
+     "attack_score_median": 0.431,
+     "genuine_score_median": 0.443,
+     "attack_detect_rate_at_threshold": 0.24
+    },
+    "recapture": {
+     "attack_score_median": 1.0,
+     "genuine_score_median": 1.0,
+     "attack_detect_rate_at_threshold": 0.08
+    },
+    "boundary": {
+     "attack_score_median": 0.61,
+     "genuine_score_median": 0.574,
+     "attack_detect_rate_at_threshold": 0.4
+    }
+   }
+  },
+  "face_swap": {
+   "n": 25,
+   "apcer_at_operating_point": 0.92,
+   "apcer_ci95": [
+    0.8,
+    1.0
+   ],
+   "abstain_rate": 0.08,
+   "median_score": 0.1921,
+   "artifact_confidence_median": 1.0,
+   "per_check": {
+    "challenge_response": {
+     "attack_score_median": 0.857,
+     "genuine_score_median": 0.867,
+     "attack_detect_rate_at_threshold": 0.08
+    },
+    "av_agreement": {
+     "attack_score_median": 0.276,
+     "genuine_score_median": 0.264,
+     "attack_detect_rate_at_threshold": 0.04
+    },
+    "attestation": {
+     "attack_score_median": 0.8,
+     "genuine_score_median": 0.8,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "artifact": {
+     "attack_score_median": 0.559,
+     "genuine_score_median": 0.443,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "recapture": {
+     "attack_score_median": 1.0,
+     "genuine_score_median": 1.0,
+     "attack_detect_rate_at_threshold": 0.16
+    },
+    "boundary": {
+     "attack_score_median": 0.647,
+     "genuine_score_median": 0.574,
+     "attack_detect_rate_at_threshold": 0.08
+    }
+   }
+  },
+  "lipsync_synthesis": {
+   "n": 25,
+   "apcer_at_operating_point": 0.04,
+   "apcer_ci95": [
+    0.0,
+    0.12
+   ],
+   "abstain_rate": 0.8,
+   "median_score": 0.0425,
+   "artifact_confidence_median": 1.0,
+   "per_check": {
+    "challenge_response": {
+     "attack_score_median": 0.0,
+     "genuine_score_median": 0.867,
+     "attack_detect_rate_at_threshold": 1.0
+    },
+    "av_agreement": {
+     "attack_score_median": 0.275,
+     "genuine_score_median": 0.264,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "attestation": {
+     "attack_score_median": 0.8,
+     "genuine_score_median": 0.8,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "artifact": {
+     "attack_score_median": 0.24,
+     "genuine_score_median": 0.443,
+     "attack_detect_rate_at_threshold": 0.32
+    },
+    "recapture": {
+     "attack_score_median": 0.999,
+     "genuine_score_median": 1.0,
+     "attack_detect_rate_at_threshold": 0.32
+    },
+    "boundary": {
+     "attack_score_median": 0.434,
+     "genuine_score_median": 0.574,
+     "attack_detect_rate_at_threshold": 0.8
+    }
+   }
+  },
+  "replay_prior_session": {
+   "n": 25,
+   "apcer_at_operating_point": 0.0,
+   "apcer_ci95": [
+    0.0,
+    0.0
+   ],
+   "abstain_rate": 1.0,
+   "median_score": 0.041,
+   "artifact_confidence_median": 1.0,
+   "per_check": {
+    "challenge_response": {
+     "attack_score_median": 0.0,
+     "genuine_score_median": 0.867,
+     "attack_detect_rate_at_threshold": 1.0
+    },
+    "av_agreement": {
+     "attack_score_median": 0.341,
+     "genuine_score_median": 0.264,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "attestation": {
+     "attack_score_median": 0.8,
+     "genuine_score_median": 0.8,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "artifact": {
+     "attack_score_median": 0.038,
+     "genuine_score_median": 0.443,
+     "attack_detect_rate_at_threshold": 1.0
+    },
+    "recapture": {
+     "attack_score_median": 0.999,
+     "genuine_score_median": 1.0,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "boundary": {
+     "attack_score_median": 0.414,
+     "genuine_score_median": 0.574,
+     "attack_detect_rate_at_threshold": 1.0
+    }
+   }
+  },
+  "screen_recapture": {
+   "n": 25,
+   "apcer_at_operating_point": 0.08,
+   "apcer_ci95": [
+    0.0,
+    0.2
+   ],
+   "abstain_rate": 0.72,
+   "median_score": 0.0097,
+   "artifact_confidence_median": 1.0,
+   "per_check": {
+    "challenge_response": {
+     "attack_score_median": 0.9,
+     "genuine_score_median": 0.867,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "av_agreement": {
+     "attack_score_median": 0.23,
+     "genuine_score_median": 0.264,
+     "attack_detect_rate_at_threshold": 0.08
+    },
+    "attestation": {
+     "attack_score_median": 0.8,
+     "genuine_score_median": 0.8,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "artifact": {
+     "attack_score_median": 0.708,
+     "genuine_score_median": 0.443,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "recapture": {
+     "attack_score_median": 0.017,
+     "genuine_score_median": 1.0,
+     "attack_detect_rate_at_threshold": 0.96
+    },
+    "boundary": {
+     "attack_score_median": 0.685,
+     "genuine_score_median": 0.574,
+     "attack_detect_rate_at_threshold": 0.04
+    }
+   }
+  },
+  "virtual_camera_reencode": {
+   "n": 25,
+   "apcer_at_operating_point": 0.92,
+   "apcer_ci95": [
+    0.8,
+    1.0
+   ],
+   "abstain_rate": 0.04,
+   "median_score": 0.1968,
+   "artifact_confidence_median": 1.0,
+   "per_check": {
+    "challenge_response": {
+     "attack_score_median": 0.9,
+     "genuine_score_median": 0.867,
+     "attack_detect_rate_at_threshold": 0.08
+    },
+    "av_agreement": {
+     "attack_score_median": 0.243,
+     "genuine_score_median": 0.264,
+     "attack_detect_rate_at_threshold": 0.12
+    },
+    "attestation": {
+     "attack_score_median": 0.8,
+     "genuine_score_median": 0.8,
+     "attack_detect_rate_at_threshold": 0.0
+    },
+    "artifact": {
+     "attack_score_median": 0.526,
+     "genuine_score_median": 0.443,
+     "attack_detect_rate_at_threshold": 0.04
+    },
+    "recapture": {
+     "attack_score_median": 1.0,
+     "genuine_score_median": 1.0,
+     "attack_detect_rate_at_threshold": 0.04
+    },
+    "boundary": {
+     "attack_score_median": 0.591,
+     "genuine_score_median": 0.574,
+     "attack_detect_rate_at_threshold": 0.28
+    }
+   }
+  }
+ },
+ "ablation": {
+  "without_challenge_response": {
+   "bpcer_at_same_rule": 0.12,
+   "audio_injection": 0.0,
+   "face_swap": 0.88,
+   "lipsync_synthesis": 0.2,
+   "replay_prior_session": 0.0,
+   "screen_recapture": 0.04,
+   "virtual_camera_reencode": 0.68
+  },
+  "without_av_agreement": {
+   "bpcer_at_same_rule": 0.12,
+   "audio_injection": 0.0,
+   "face_swap": 0.92,
+   "lipsync_synthesis": 0.0,
+   "replay_prior_session": 0.0,
+   "screen_recapture": 0.08,
+   "virtual_camera_reencode": 0.84
+  },
+  "without_attestation": {
+   "bpcer_at_same_rule": 0.12,
+   "audio_injection": 0.0,
+   "face_swap": 0.92,
+   "lipsync_synthesis": 0.0,
+   "replay_prior_session": 0.0,
+   "screen_recapture": 0.08,
+   "virtual_camera_reencode": 0.84
+  },
+  "without_artifact": {
+   "bpcer_at_same_rule": 0.12,
+   "audio_injection": 0.0,
+   "face_swap": 0.88,
+   "lipsync_synthesis": 0.0,
+   "replay_prior_session": 0.0,
+   "screen_recapture": 0.08,
+   "virtual_camera_reencode": 0.8
+  },
+  "without_recapture": {
+   "bpcer_at_same_rule": 0.12,
+   "audio_injection": 0.0,
+   "face_swap": 0.96,
+   "lipsync_synthesis": 0.0,
+   "replay_prior_session": 0.0,
+   "screen_recapture": 0.92,
+   "virtual_camera_reencode": 0.8
+  },
+  "without_boundary": {
+   "bpcer_at_same_rule": 0.12,
+   "audio_injection": 0.0,
+   "face_swap": 0.84,
+   "lipsync_synthesis": 0.0,
+   "replay_prior_session": 0.0,
+   "screen_recapture": 0.04,
+   "virtual_camera_reencode": 0.84
+  }
+ },
+ "trade_curve": [
+  {
+   "bpcer_target": 0.05,
+   "threshold": 0.113,
+   "apcer_pooled": 0.3267
+  },
+  {
+   "bpcer_target": 0.1,
+   "threshold": 0.1379,
+   "apcer_pooled": 0.3267
+  },
+  {
+   "bpcer_target": 0.2,
+   "threshold": 0.1524,
+   "apcer_pooled": 0.3267
+  },
+  {
+   "bpcer_target": 0.4,
+   "threshold": 0.1837,
+   "apcer_pooled": 0.3267
+  }
+ ],
+ "latency_ms": {
+  "median": 4498,
+  "p95": 5682
+ }
+}

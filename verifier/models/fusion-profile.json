@@ -1,0 +1,41 @@
+{
+ "checks": [
+  "challenge_response",
+  "av_agreement",
+  "attestation",
+  "artifact",
+  "recapture",
+  "boundary"
+ ],
+ "weights": [
+  0.36545836813929755,
+  0.0,
+  0.0,
+  0.0,
+  0.6227986288981209,
+  0.042971085638943245
+ ],
+ "bias": -4.384012504857133,
+ "t_accept": 0.0967,
+ "t_reject": 0.0024,
+ "n_genuine": 25,
+ "n_attack": 150,
+ "calibration_split": "calib-profile",
+ "threshold_selection": {
+  "method": "repeated 5-fold resplits, pooled held-out scores, worst-resplit BPCER target",
+  "bpcer_target": 0.1,
+  "resplits": 40,
+  "folds_per_resplit": 5,
+  "threshold_spread": [
+   0.0967,
+   0.1118,
+   0.1302
+  ],
+  "threshold_sd": 0.0069,
+  "cv_bpcer_mean": 0.088,
+  "cv_bpcer_max": 0.12,
+  "cv_apcer_mean": 0.435,
+  "cv_apcer_max": 0.4667,
+  "in_sample_bpcer": 0.04
+ }
+}

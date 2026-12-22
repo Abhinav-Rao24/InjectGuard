@@ -49,10 +49,12 @@ services:
     envVars:
       - key: CHALLENGE_BASE
         value: https://injectguard-challenge.onrender.com
-      # Empty means the global artifact model; the image ships a profile built from
-      # the corpus and points at it by default.
+      # Off by default: on this corpus the profile-scored artifact cue measured
+      # worse than the global model (see the README). Point it at
+      # /models/device_profile.json after building a profile from real captures of
+      # the actual device.
       - key: DEVICE_PROFILE
-        value: /models/device_profile.json
+        value: ""
       - key: ALLOWED_ORIGINS
         value: https://injectguard-challenge.onrender.com,https://injectguard-client.onrender.com
       # Same secret as the challenge service. Secret.

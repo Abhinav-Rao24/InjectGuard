@@ -202,7 +202,66 @@ does not, and the verdict says which mode scored the artifact check (`artifact.m
 
 ### What the profile is worth
 
-Filled in from the two runs below: same splits, same captures, profile on and off.
+Measured, not asserted: the same test split, captured twice, once with the profile
+loaded and once without. Both runs are in the repository (`results/test.jsonl`,
+`results/test-profile.jsonl`), 25 presentations per class each.
+
+Decisions:
+
+| | without profile | with profile |
+| --- | --- | --- |
+| BPCER | **8.0%** | 24.0% |
+| genuine abstention | 8.0% | 20.0% |
+| replay accepted | 0.0% | 0.0% |
+| lip-synced synthesis accepted | 4.0% | 0.0% |
+| audio injection accepted | 0.0% | 0.0% |
+| screen recapture accepted | 8.0% | 12.0% |
+| face swap accepted | 92.0% | 76.0% |
+| virtual-camera re-encode accepted | 92.0% | 92.0% |
+
+The artifact cue on its own, as AUC against the genuine presentations of the same
+split (0.5 is a coin flip; `tools/artifact_cue_report.py`):
+
+| attack class | AUC without profile | AUC with profile |
+| --- | --- | --- |
+| replay of a prior session | 0.960 | 0.161 |
+| lip-synced synthesis | 0.766 | 0.326 |
+| audio injection | 0.478 | 0.638 |
+| screen recapture | 0.194 | 0.610 |
+| face swap | 0.368 | 0.448 |
+| virtual-camera re-encode | 0.421 | 0.525 |
+
+**It does not help, and it is off by default.** Three things say so.
+
+1. The cue loses the separation it had. Replay drops from 0.960 to 0.161 and
+   lip-sync from 0.766 to 0.326. The reason is the normalisation: the evidence those
+   attacks leave is recompression structure and generator fingerprints, and grey-world
+   balancing plus CLAHE is exactly the processing that removes them. Distance from a
+   device baseline also answers a different question from the one that matters. It
+   measures "is this unlike this device", and a replay of this device's own recording
+   is not unlike it at all.
+2. The fused model gives the cue zero weight when it is refitted on the profile
+   condition, so no decision depends on it. The face-swap improvement in the table
+   above (92% to 76%) therefore cannot be credited to the profile: it comes from
+   re-fitting the other checks and moving the operating point on a different score
+   distribution, which is calibration movement, not new information.
+3. What the layer costs is real and what it buys is not. Genuine rejection goes from
+   8% to 24% and genuine abstention from 8% to 20%.
+
+The confidence-weighted fusion is a separate question and is also inert here. The
+mechanism works and is covered by tests: a check's weight is multiplied by its
+confidence, and a rejection that would rest on a low-confidence artifact cue becomes
+a retry with reason `artifact_low_confidence`. On this corpus the artifact cue either
+reports full confidence (global model) or carries zero weight (profile model), so the
+rule changes no decision. It is kept because it is the right shape for real captures:
+with a webcam on a real device, the artifact cue will be measured against an actual
+baseline, its confidence will vary with light and motion, and a rule that stops a
+weak measurement from deciding is worth having before that data exists.
+
+What would make the profile useful is a corpus of real captures from the device it is
+built for, which is what the webcam recordings are for: the machinery, the tests and
+the provenance format are in place, and `DEVICE_PROFILE` turns it on when there is
+something real to point it at.
 
 ### Ablation
 
@@ -294,14 +353,21 @@ These are the honest edges of the work, in order of how much they matter.
    swap would be harder still; re-encode is undetectable by construction without
    device attestation, as "The check that was dropped" explains. These two classes
    are the reason this is a research prototype and not a deployed verifier.
-2. **No camera on the build machine.** Every presentation, genuine and attack,
+2. **The calibration profile was built from corpus clips, not from a real device.**
+   It was built from 12 genuine clips of the same corpus, captured through the same
+   file-backed device as everything else, so it describes that pipeline and not a
+   phone. The measurement in "What the profile is worth" therefore answers "does
+   per-device calibration help on this corpus", and the answer is no. It does not
+   answer what a profile built from real webcam captures of one device would do,
+   which is the experiment the webcam recordings make possible.
+3. **No camera on the build machine.** Every presentation, genuine and attack,
    arrives through Chromium's file-backed capture device. The attestation check
    therefore fires on both classes: it reports a real signal (the device label is
    the media path) but it cannot separate classes here, and the fusion gives it
    zero weight as a result. Testing it properly needs the same harness run on a
    laptop with a webcam and a real virtual-camera driver (OBS, ManyCam), which is
    a day of work and no new code.
-3. **The audio-visual check does not work on this corpus.** Genuine clips score
+4. **The audio-visual check does not work on this corpus.** Genuine clips score
    between -0.1 and 0.45 correlation; generated clips overlap that range. Four
    estimators were tried and recorded in `tools/experiment_*.py`: frame
    differencing, dense optical flow, mouth-darkness, speech-band envelope, a
@@ -312,26 +378,26 @@ These are the honest edges of the work, in order of how much they matter.
    audio-driven mouth motion while real speakers move their heads. Fixing this
    needs a corpus without music and a landmark-tracked, head-pose-compensated ROI,
    not a different threshold.
-4. **Sample size.** 74 corpus clips qualify for a checkable phrase, split 24/25/25.
+5. **Sample size.** 74 corpus clips qualify for a checkable phrase, split 24/25/25.
    Confidence intervals are correspondingly wide. The operating point is built to a
    10% BPCER target, not the 1% figure the brief quotes, because with 25 genuine
    calibration presentations a 1% target puts the threshold at the single lowest
    score in the split and it moves with every resplit. Reaching 1% honestly needs
    roughly an order of magnitude more genuine presentations, which at this corpus
    size means more subjects rather than more clips from the same subjects.
-5. **Alignment window.** The brief specifies +/-120 ms. The implementation searches
+6. **Alignment window.** The brief specifies +/-120 ms. The implementation searches
    +/-200 ms because corpus clips carry an intrinsic audio/video offset of up to
    200 ms; tightening the window rejects genuine clips.
-6. **Challenge content is a phrase from the clip's own transcript, not a random
+7. **Challenge content is a phrase from the clip's own transcript, not a random
    six-digit string.** Digit mode is implemented and tested at the protocol level,
    but a corpus clip cannot answer a random digit string, so the evaluation runs in
    phrase mode. Live use should run digit mode, which is the default.
-7. **Attacks are partly simulated.** Screen recapture is a physical simulation
+8. **Attacks are partly simulated.** Screen recapture is a physical simulation
    (perspective, moire, blur, sensor noise, vignette), not a phone filming a
    laptop. Face swap is classical alignment and blending, not a neural swap.
    Lip-sync uses real generator output from a public benchmark rather than a fresh
    generation of the issued phrase.
-8. **Audio injection is a still image plus synthetic speech.** The class is
+9. **Audio injection is a still image plus synthetic speech.** The class is
    caught by the no-mouth-motion rule, which means it is caught by the construction
    of the attack, not by a learned signal. A better attack would animate the mouth
    from the injected audio; the corpus has no such sample, so the class is reported
@@ -480,7 +546,7 @@ than presented as working.
 
 ```bash
 (cd challenge-service && go test ./...)      # 14 tests: binding, replay, expiry, origin, credential, nonce, clock
-(cd verifier && ../.venv/bin/python -m pytest)  # 13 tests: digits, coverage, abstention, fusion, reason codes, operating-point selection
+(cd verifier && ../.venv/bin/python -m pytest)  # 23 tests: digits, coverage, abstention, fusion, reason codes, operating-point selection, profile and confidence
 ```
 
 ## Repository layout
