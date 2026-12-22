@@ -61,7 +61,7 @@ func main() {
 
 	cfg := Config{
 		ListenAddr:      *listen,
-		AllowedOrigins:  strings.Split(env("ORIGIN_ALLOWLIST", "http://localhost:8080,http://127.0.0.1:8080"), ","),
+		AllowedOrigins:  strings.Split(env("ORIGIN_ALLOWLIST", "http://localhost:8090,http://127.0.0.1:8090"), ","),
 		AllowEmptyOrig:  env("ALLOW_EMPTY_ORIGIN", "false") == "true",
 		TTL:             time.Duration(ttlS) * time.Second,
 		SessionMaxAge:   10 * time.Minute,
@@ -69,6 +69,9 @@ func main() {
 		ServiceToken:    env("VERIFIER_TOKEN", ""),
 		MaxClockSkew:    2 * time.Second,
 		MinFrameSamples: 10,
+		// Where the browser should send the recording. Empty means "same origin",
+		// which is right when a reverse proxy puts the verifier on this host.
+		VerifierBase: env("VERIFIER_BASE", ""),
 	}
 	if pf := env("PHRASE_POOL_FILE", ""); pf != "" {
 		data, err := os.ReadFile(pf)

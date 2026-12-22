@@ -1,7 +1,15 @@
 import type { CaptureMetadata, Challenge, Session, Verdict } from './types';
 
-const CHALLENGE_BASE = (import.meta.env.VITE_CHALLENGE_BASE as string | undefined) ?? '';
-const VERIFIER_BASE = (import.meta.env.VITE_VERIFIER_BASE as string | undefined) ?? 'http://127.0.0.1:8000';
+// Where the two services are. Build-time VITE_* variables win, so a static build
+// can be pointed anywhere; otherwise the page uses the runtime config the
+// challenge service injects at /config.js, which is what lets one service serve
+// both the client and the API with no build-time configuration at all. The
+// localhost fallback is for `npm run dev`.
+type RuntimeConfig = { challengeBase?: string; verifierBase?: string };
+const injected = ((globalThis as { __INJECTGUARD__?: RuntimeConfig }).__INJECTGUARD__ ?? {});
+const CHALLENGE_BASE = (import.meta.env.VITE_CHALLENGE_BASE as string | undefined) ?? injected.challengeBase ?? '';
+const VERIFIER_BASE =
+  (import.meta.env.VITE_VERIFIER_BASE as string | undefined) ?? injected.verifierBase ?? 'http://127.0.0.1:8000';
 
 async function post<T>(url: string, body: unknown): Promise<T> {
   const res = await fetch(url, {

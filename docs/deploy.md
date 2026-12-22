@@ -14,10 +14,17 @@ cloud account, so this is a written path, not a tested one.
 - `VERIFIER_TOKEN` must match between the two services; it is the only credential
   on the service-to-service call.
 
-## Render (two services)
+## Render (one click)
 
-`render.yaml` declares both. The challenge service keeps SQLite on a 1 GB disk at
-`/data`; the verifier is stateless apart from its models.
+`render.yaml` declares all three services: the challenge service, the verifier and
+the static client. In the Render dashboard, New -> Blueprint, pick the repository,
+Apply. Render builds both Docker images, publishes the static site, generates the
+shared `VERIFIER_TOKEN` and wires it into both services through `fromService`. The
+README has the environment variable tables and the monthly cost of each plan.
+
+The blueprint ships the challenge service on the free plan with an ephemeral state
+directory, so its SQLite file and signing key are recreated on every restart. Add a
+disk mounted at `/app/state` and move the service to a paid plan if that matters.
 
 ## GitHub Pages (client only)
 

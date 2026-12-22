@@ -1,15 +1,23 @@
-# Render blueprint for the two services. Written, reviewed, not deployed.
+# Render blueprint: the whole deployment in one file.
 #
-# The challenge service builds from its Dockerfile and the verifier from its own.
-# Both need the same VERIFIER_TOKEN; the client is served by the challenge service,
-# so only two services are required.
+# In the Render dashboard: New > Blueprint, pick this repository, Apply. Render
+# reads this file, builds both images and the static site, and wires the shared
+# token between the two services. Nothing else is required.
+#
+# Costs, at the time of writing (render.com/pricing): the free plan is $0 for web
+# services and static sites. The verifier is on the 0.5 CPU / 512 MB plan at $7 a
+# month because video decoding on 0.1 CPU makes a verification take about a
+# minute; set `plan: free` on it to try it for nothing.
 services:
+  # 1. Challenge service. Serves the API and the built capture client from the
+  #    same origin, so the browser needs no cross-origin configuration.
   - type: web
     name: injectguard-challenge
     runtime: docker
     dockerfilePath: ./challenge-service/Dockerfile
     dockerContext: .
-    plan: starter
+    plan: free
+    healthCheckPath: /v1/health
     envVars:
       - key: LISTEN_ADDR
         value: ":8090"
@@ -17,42 +25,54 @@ services:
         value: digits
       - key: CHALLENGE_TTL_SECONDS
         value: "60"
+      - key: STATE_DIR
+        value: /app/state
+      # The browser is told where to send the recording at load time, from here.
+      - key: VERIFIER_BASE
+        value: https://injectguard-verifier.onrender.com
+      # Browsers send Origin on the same-origin POSTs too; list the site's own URL.
       - key: ORIGIN_ALLOWLIST
-        value: https://injectguard-challenge.onrender.com,https://abhinav-rao24.github.io
+        value: https://injectguard-challenge.onrender.com,https://injectguard-client.onrender.com
+      # Shared secret on the service-to-service call. Generated once by Render and
+      # read by the verifier through fromService below. Secret.
       - key: VERIFIER_TOKEN
         generateValue: true
-      - key: STATE_DIR
-        value: /data
-    disk:
-      name: challenge-state
-      mountPath: /data
-      sizeGB: 1
 
+  # 2. Verifier. Stateless apart from the models baked into the image.
   - type: web
     name: injectguard-verifier
     runtime: docker
     dockerfilePath: ./verifier/Dockerfile
     dockerContext: .
-    plan: standard
+    plan: 0.5c-512mb
+    healthCheckPath: /v1/health
     envVars:
       - key: CHALLENGE_BASE
         value: https://injectguard-challenge.onrender.com
+      - key: ALLOWED_ORIGINS
+        value: https://injectguard-challenge.onrender.com,https://injectguard-client.onrender.com
+      # Same secret as the challenge service. Secret.
       - key: VERIFIER_TOKEN
         fromService:
           type: web
           name: injectguard-challenge
           envVarKey: VERIFIER_TOKEN
-      - key: ALLOWED_ORIGINS
-        value: https://injectguard-challenge.onrender.com,https://abhinav-rao24.github.io
-      - key: VOSK_MODEL_PATH
-        value: /models/vosk-model-small-en-us-0.15
-      - key: ARTIFACT_MODEL
-        value: /models/artifact_lr.json
-      - key: FUSION_MODEL
-        value: /models/fusion.json
-      - key: RECAPTURE_MODEL
-        value: /models/recapture_lr.json
-      - key: BOUNDARY_MODEL
-        value: /models/boundary_lr.json
-      - key: COMPRESSION_MODEL
-        value: /models/compression_lr.json
+
+  # 3. Static client. Optional: the challenge service already serves the same
+  #    build at its own URL. This one exists so the client can live on its own
+  #    host, and it is the piece that also works on GitHub Pages.
+  - type: web
+    name: injectguard-client
+    runtime: static
+    rootDir: ./capture-client
+    buildCommand: npm ci && npm run build:static
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_CHALLENGE_BASE
+        value: https://injectguard-challenge.onrender.com
+      - key: VITE_VERIFIER_BASE
+        value: https://injectguard-verifier.onrender.com

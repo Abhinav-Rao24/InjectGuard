@@ -304,6 +304,102 @@ These are the honest edges of the work, in order of how much they matter.
 No dataset is redistributed in this repository. `media/` is gitignored; the
 download commands are in `docs/reproduce.md`.
 
+## Deploy
+
+The whole deployment is one file, `render.yaml`, and one action:
+
+**Render dashboard -> New -> Blueprint -> pick this repository -> Apply.**
+
+Render reads `render.yaml`, builds both images, publishes the static client, and
+generates the shared service token. Nothing is typed in by hand and nothing needs
+a local Docker daemon.
+
+It creates three services:
+
+| service | what it is | URL |
+| --- | --- | --- |
+| `injectguard-challenge` | Go challenge service; also serves the capture client at its own origin | `https://injectguard-challenge.onrender.com` |
+| `injectguard-verifier` | FastAPI verifier with the Vosk model and the four JSON models baked in | `https://injectguard-verifier.onrender.com` |
+| `injectguard-client` | static build of the client, for hosting it separately | `https://injectguard-client.onrender.com` |
+
+Open the challenge service URL and the whole flow works: it serves the client, the
+client learns the verifier's address from `/config.js` at load time, and the two
+services authenticate to each other with the generated token. The static client is
+redundant for that path; it exists for hosting the UI on its own domain, or on
+GitHub Pages.
+
+### Environment variables
+
+Only one value is a secret. Everything else is a URL or a tuning knob.
+
+`injectguard-challenge`
+
+| variable | value | secret | who sets it |
+| --- | --- | --- | --- |
+| `VERIFIER_TOKEN` | random | **yes** | Render generates it; the verifier reads it from here |
+| `VERIFIER_BASE` | `https://injectguard-verifier.onrender.com` | no | blueprint |
+| `ORIGIN_ALLOWLIST` | the challenge and client URLs, comma separated | no | blueprint |
+| `STATE_DIR` | `/app/state` | no | blueprint |
+| `CHALLENGE_MODE` | `digits` | no | blueprint |
+| `CHALLENGE_TTL_SECONDS` | `60` | no | blueprint |
+| `LISTEN_ADDR` | `:8090` | no | blueprint |
+
+`injectguard-verifier`
+
+| variable | value | secret | who sets it |
+| --- | --- | --- | --- |
+| `VERIFIER_TOKEN` | same value as above | **yes** | blueprint, `fromService` reference |
+| `CHALLENGE_BASE` | `https://injectguard-challenge.onrender.com` | no | blueprint |
+| `ALLOWED_ORIGINS` | the challenge and client URLs | no | blueprint |
+| `VOSK_MODEL_PATH` | `/models/vosk-model-small-en-us-0.15` | no | image |
+| `ARTIFACT_MODEL`, `FUSION_MODEL`, `RECAPTURE_MODEL`, `BOUNDARY_MODEL`, `COMPRESSION_MODEL` | `/models/*.json` | no | image |
+
+`injectguard-client` (static)
+
+| variable | value | secret | who sets it |
+| --- | --- | --- | --- |
+| `VITE_CHALLENGE_BASE` | `https://injectguard-challenge.onrender.com` | no | blueprint |
+| `VITE_VERIFIER_BASE` | `https://injectguard-verifier.onrender.com` | no | blueprint |
+
+If you rename a service in `render.yaml`, the two `*.onrender.com` URLs above have
+to be edited to match; Render does not substitute service names into values.
+
+### What it costs
+
+Prices from render.com/pricing, checked while writing this.
+
+| setup | monthly |
+| --- | --- |
+| everything on the free plan (`plan: free` on the verifier) | **$0** |
+| as shipped: challenge free, verifier 0.5 CPU / 512 MB | **$7** |
+| challenge and verifier both on 1 CPU / 2 GB | **$32** |
+| optional persistent disk for the challenge service | +$0.25 per GB |
+
+The free plan is genuinely enough for the client and the challenge service: the Go
+service uses about 20 MB and answers in milliseconds. It is a compromise for the
+verifier. The verifier peaks at about 250 MB resident, which fits in 512 MB, but the
+free plan gives it 0.1 CPU, and decoding a five-second video plus running the checks
+takes about 4.5 s on a full core, so on the free plan expect roughly a minute per
+verification. That is why the blueprint ships the verifier on the $7 plan and says
+so in a comment: set `plan: free` on it to spend nothing and accept the wait.
+
+Two free-plan behaviours to know before demoing: a free web service spins down
+after 15 minutes without traffic and takes about a minute to come back, and its
+filesystem is ephemeral, so the challenge service's SQLite state and signing key
+are regenerated on every restart. Sessions and challenges live for 60 seconds
+anyway, so the effect is that a ceremony started after a cold spell may need one
+retry. A paid service with a 1 GB disk at `/app/state` removes that.
+
+### GitHub Pages
+
+The client can go on GitHub Pages with **no credentials and no secrets**: it is a
+static build, and its only two settings are public URLs. What it needs is the
+repository in your GitHub account and the workflow file added once through the web
+UI (Add file -> Create new file -> `.github/workflows/pages.yml`, paste the block in
+`docs/deploy.md`), because GitHub refuses to accept a workflow file pushed with a
+token that lacks Workflows write. That is your account action, not a credential the
+site needs.
+
 ## Reproduce
 
 ```bash

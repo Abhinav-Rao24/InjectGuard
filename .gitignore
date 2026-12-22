@@ -13,3 +13,4 @@ logs/
 venv-mp/
 logs/
 bin/challenge-service
+capture-client/dist/

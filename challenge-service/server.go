@@ -33,6 +33,7 @@ type Config struct {
 	ServiceToken    string
 	MaxClockSkew    time.Duration
 	MinFrameSamples int
+	VerifierBase    string // handed to the browser at /config.js
 }
 
 type Server struct {
@@ -413,6 +414,16 @@ func (s *Server) routes() http.Handler {
 	})
 	mux.HandleFunc("/v1/health", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "mode": s.cfg.Mode, "ttl_s": int(s.cfg.TTL.Seconds())})
+	})
+	// The client asks for this before it does anything. Serving it from the same
+	// origin is what makes a single-service deploy work with no build step: the
+	// browser learns where the verifier is at load time instead of at build time.
+	mux.HandleFunc("/config.js", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/javascript")
+		w.Header().Set("Cache-Control", "no-store")
+		cfg := map[string]string{"challengeBase": "", "verifierBase": s.cfg.VerifierBase}
+		body, _ := json.Marshal(cfg)
+		_, _ = w.Write([]byte("window.__INJECTGUARD__ = " + string(body) + ";\n"))
 	})
 	sub, err := fs.Sub(webFS, "web")
 	if err != nil {
