@@ -12,7 +12,8 @@ ENV PYTHONUNBUFFERED=1 \
     FUSION_MODEL=/models/fusion.json \
     RECAPTURE_MODEL=/models/recapture_lr.json \
     BOUNDARY_MODEL=/models/boundary_lr.json \
-    COMPRESSION_MODEL=/models/compression_lr.json
+    COMPRESSION_MODEL=/models/compression_lr.json \
+    DEVICE_PROFILE=/models/device_profile.json
 
 # ffmpeg does the demux and audio extraction; libgl1 and libglib2.0-0 are what
 # opencv-python-headless still links against on Debian slim.

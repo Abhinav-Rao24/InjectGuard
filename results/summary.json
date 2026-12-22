@@ -6,6 +6,10 @@
  "t_reject": 0.0069,
  "bpcer": 0.08,
  "abstain_rate_genuine": 0.08,
+ "genuine_artifact_confidence_median": 1.0,
+ "artifact_mode_counts": {
+  "none": 175
+ },
  "classes": {
   "audio_injection": {
    "n": 25,
@@ -15,7 +19,8 @@
     0.0
    ],
    "abstain_rate": 0.0,
-   "median_score": 0.0,
+   "median_score": 0.0069,
+   "artifact_confidence_median": 1.0,
    "per_check": {
     "challenge_response": {
      "attack_score_median": 1.0,
@@ -58,6 +63,7 @@
    ],
    "abstain_rate": 0.08,
    "median_score": 0.1921,
+   "artifact_confidence_median": 1.0,
    "per_check": {
     "challenge_response": {
      "attack_score_median": 0.857,
@@ -100,6 +106,7 @@
    ],
    "abstain_rate": 0.8,
    "median_score": 0.0425,
+   "artifact_confidence_median": 1.0,
    "per_check": {
     "challenge_response": {
      "attack_score_median": 0.0,
@@ -142,6 +149,7 @@
    ],
    "abstain_rate": 1.0,
    "median_score": 0.041,
+   "artifact_confidence_median": 1.0,
    "per_check": {
     "challenge_response": {
      "attack_score_median": 0.0,
@@ -184,6 +192,7 @@
    ],
    "abstain_rate": 0.72,
    "median_score": 0.0097,
+   "artifact_confidence_median": 1.0,
    "per_check": {
     "challenge_response": {
      "attack_score_median": 0.9,
@@ -226,6 +235,7 @@
    ],
    "abstain_rate": 0.04,
    "median_score": 0.1968,
+   "artifact_confidence_median": 1.0,
    "per_check": {
     "challenge_response": {
      "attack_score_median": 0.9,
@@ -273,7 +283,7 @@
   "without_av_agreement": {
    "bpcer_at_same_rule": 0.12,
    "audio_injection": 0.0,
-   "face_swap": 0.88,
+   "face_swap": 0.92,
    "lipsync_synthesis": 0.0,
    "replay_prior_session": 0.0,
    "screen_recapture": 0.08,
@@ -282,7 +292,7 @@
   "without_attestation": {
    "bpcer_at_same_rule": 0.12,
    "audio_injection": 0.0,
-   "face_swap": 0.88,
+   "face_swap": 0.92,
    "lipsync_synthesis": 0.0,
    "replay_prior_session": 0.0,
    "screen_recapture": 0.08,
@@ -320,22 +330,22 @@
   {
    "bpcer_target": 0.05,
    "threshold": 0.113,
-   "apcer_pooled": 0.32
+   "apcer_pooled": 0.3267
   },
   {
    "bpcer_target": 0.1,
    "threshold": 0.1379,
-   "apcer_pooled": 0.3
+   "apcer_pooled": 0.3267
   },
   {
    "bpcer_target": 0.2,
    "threshold": 0.1524,
-   "apcer_pooled": 0.2467
+   "apcer_pooled": 0.3267
   },
   {
    "bpcer_target": 0.4,
    "threshold": 0.1837,
-   "apcer_pooled": 0.1867
+   "apcer_pooled": 0.3267
   }
  ],
  "latency_ms": {

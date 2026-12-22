@@ -22,8 +22,34 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from checks import (artifact, attestation, av_agreement, boundary, challenge_response,
                     compression, fusion, recapture)
+from checks import profile as profile_mod
 from config import CONFIG
 from media import MediaError, duration_seconds, extract_audio, extract_frames, probe
+
+_PROFILE_CACHE: dict[str, tuple[float, dict | None]] = {}
+
+
+def _device_profile() -> dict | None:
+    """The calibration profile for this deployment, re-read when the file changes.
+
+    A missing profile is not an error: the artifact check falls back to the global
+    model and says so in its result, which is the path every earlier result was
+    measured on.
+    """
+    path = CONFIG.profile_path
+    if not path:
+        return None
+    try:
+        mtime = Path(path).stat().st_mtime
+    except OSError:
+        return None
+    cached = _PROFILE_CACHE.get(path)
+    if cached and cached[0] == mtime:
+        return cached[1]
+    prof = profile_mod.load(path)
+    _PROFILE_CACHE[path] = (mtime, prof)
+    return prof
+
 
 def _native(obj):
     """Coerce numpy scalars to native Python types so the response serialises."""
@@ -115,7 +141,7 @@ async def verify(metadata: str = Form(...), media: UploadFile = File(...)) -> di
                     wav, presentation.get("mode", "digits"), presentation.get("content", ""), CONFIG.vosk_model
                 )
                 checks["av_agreement"] = av_agreement.run(frames, wav, CONFIG.frame_fps)
-                checks["artifact"] = artifact.run(frames, CONFIG.artifact_model)
+                checks["artifact"] = artifact.run(frames, CONFIG.artifact_model, _device_profile())
                 checks["recapture"] = recapture.run(frames, CONFIG.recapture_model)
                 checks["boundary"] = boundary.run(frames, CONFIG.boundary_model)
                 checks["compression"] = compression.run(frames, CONFIG.compression_model)
@@ -160,6 +186,10 @@ async def verify(metadata: str = Form(...), media: UploadFile = File(...)) -> di
             },
             "latency_ms": latency_ms,
             "media_sha256": media_sha,
+            "profile": {
+                "id": (checks.get("artifact", {}).get("profile_id") or ""),
+                "mode": checks.get("artifact", {}).get("mode", "none"),
+            },
         }
         audit = {
             "challenge_id": result["presentation"]["challenge_id"],
@@ -169,6 +199,10 @@ async def verify(metadata: str = Form(...), media: UploadFile = File(...)) -> di
             "fused_score": result["fused_score"],
             "checks": checks,
             "media_sha256": media_sha,
+            "profile": {
+                "id": (checks.get("artifact", {}).get("profile_id") or ""),
+                "mode": checks.get("artifact", {}).get("mode", "none"),
+            },
         }
         _audit(audit)
         return _native(result)

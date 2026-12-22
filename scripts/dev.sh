@@ -29,6 +29,7 @@ up() {
       RECAPTURE_MODEL="$ROOT/verifier/models/recapture_lr.json" \
       BOUNDARY_MODEL="$ROOT/verifier/models/boundary_lr.json" \
       COMPRESSION_MODEL="$ROOT/verifier/models/compression_lr.json" \
+      DEVICE_PROFILE="${DEVICE_PROFILE:-}" \
       ALLOWED_ORIGINS="http://127.0.0.1:${CHALLENGE_ADDR##*:}" \
       "$ROOT/.venv/bin/python" -m uvicorn app:app --host 127.0.0.1 --port "${VERIFIER_ADDR##*:}" \
       > "$ROOT/logs/verifier.log" 2>&1 < /dev/null & )

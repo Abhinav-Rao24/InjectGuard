@@ -64,7 +64,7 @@ the challenge and the binding carry the weight and the classifiers are secondary
 | challenge-response | the recording contains the content the server chose for this session | FaceLip (IEEE TMC 2024, doi 10.1109/tmc.2024.3367781) for the threat model; the lesson that the effective defence lives outside the image |
 | audio-visual agreement | mouth motion tracks the speech envelope within a lag window | joint spoofing and forgery benchmark (IEEE TDSC 2024, doi 10.1109/tdsc.2024.3352049) for per-class reporting; CMA-LSTNet (IEEE IoT Journal 2026, doi 10.1109/jiot.2026.3757220) for the CPU budget |
 | pipeline attestation | the stream came from a camera in this session, not a file or a virtual device | Swedish eID invariants (Computers & Security 2026, doi 10.1016/j.cose.2026.104936) |
-| artifact score | generator and re-encoder fingerprints in the frequency domain | RepGhostFAS (IEEE IoT Journal 2026, doi 10.1109/jiot.2026.3733820), used only as a secondary signal |
+| artifact score | generator and re-encoder fingerprints in the frequency domain, measured against a per-device calibration profile when one is loaded | RepGhostFAS (IEEE IoT Journal 2026, doi 10.1109/jiot.2026.3733820), used only as a secondary signal |
 | abstention | when to say "I do not know" | Confidence Aware FAS (IEEE TIFS 2025, doi 10.1109/tifs.2025.3564878), Mahalanobis-style capability boundary translated into an explicit accept/retry/reject band |
 | screen-recapture detection | the frame carries the marks of a screen filmed by a camera: moire, bezel edge, rolling-shutter banding | joint spoofing and forgery benchmark (IEEE TDSC 2024, doi 10.1109/tdsc.2024.3352049) for the presentation-attack taxonomy |
 | face-boundary consistency | the region where a swapped face is blended into the head leaves a seam, a blur ring, or a colour step | RepGhostFAS (IEEE IoT Journal 2026, doi 10.1109/jiot.2026.3733820) for the frequency-domain seam evidence |
@@ -153,6 +153,56 @@ Two things about this are worth stating plainly:
 - **The error rate is read on pooled held-out scores, not per fold.** Five held-out
   genuine presentations per fold can only produce BPCER values of 0, 20 or 40
   percent, so a 10% per-fold target is not expressible at that granularity.
+
+### Per-device calibration, illumination and confidence
+
+A single artifact model trained on a public corpus answers the wrong question for a
+deployment: "does this look like the average fake in that corpus" rather than "does
+this look like this camera, in this room, behaving as it usually does". Three layers
+fix that, and they are separate so each can be measured and dropped.
+
+**1. A calibration profile per device and lighting condition.** `tools/build_profile.py`
+takes a handful of genuine captures from one device and writes a profile the verifier
+loads:
+
+```bash
+.venv/bin/python tools/build_profile.py --split train \
+  --out verifier/models/device_profile.json \
+  --device "chromium file-backed capture device" --lighting "indoor, single source"
+DEVICE_PROFILE=$PWD/verifier/models/device_profile.json scripts/dev.sh restart
+```
+
+The profile records the device's feature baseline, its noise floor (robust spread,
+1.4826 x median absolute deviation, with a floor so a suspiciously tight baseline
+cannot make every later capture look fake), the reference distance between a genuine
+capture and a profile built without it (leave-one-out, so it is measured rather than
+assumed), and its provenance: the clips and their hashes, the command, the commit, the
+split and the timestamp. A profile is data about a device, and it travels with the
+evidence for itself.
+
+**2. Illumination normalisation before the score.** Frames are grey-world
+white-balanced, contrast-equalised, and rescaled to the profile's reference luma
+before any feature is computed, so a colour cast and a dim room stop reading as
+compression artefacts. The score is then the distance from the profile in noise-floor
+units, read against the reference distance: a genuine capture has to sit well outside
+its own device's normal range before the artifact cue starts calling it fake.
+
+**3. Confidence-weighted fusion.** The artifact check reports a confidence built from
+how many frames it saw and whether they agreed with each other, which is what a change
+of light or a partly synthetic stream looks like from the inside. Fusion multiplies
+each check's weight by its confidence, so a measurement the check does not trust
+cannot decide the outcome. If a rejection would rest on a low-confidence artifact cue,
+the decision becomes a retry with the reason code `artifact_low_confidence` instead of
+turning the person away, provided the other cues would have cleared the reject band.
+
+None of this is free: the profile path costs a few milliseconds per capture and one
+extra file to ship. It is on when `DEVICE_PROFILE` points at a profile and off when it
+does not, and the verdict says which mode scored the artifact check (`artifact.mode`,
+`artifact.profile_id`).
+
+### What the profile is worth
+
+Filled in from the two runs below: same splits, same captures, profile on and off.
 
 ### Ablation
 
@@ -352,6 +402,7 @@ Only one value is a secret. Everything else is a URL or a tuning knob.
 | `CHALLENGE_BASE` | `https://injectguard-challenge.onrender.com` | no | blueprint |
 | `ALLOWED_ORIGINS` | the challenge and client URLs | no | blueprint |
 | `VOSK_MODEL_PATH` | `/models/vosk-model-small-en-us-0.15` | no | image |
+| `DEVICE_PROFILE` | `/models/device_profile.json`, or empty to use the global artifact model | no | blueprint |
 | `ARTIFACT_MODEL`, `FUSION_MODEL`, `RECAPTURE_MODEL`, `BOUNDARY_MODEL`, `COMPRESSION_MODEL` | `/models/*.json` | no | image |
 
 `injectguard-client` (static)

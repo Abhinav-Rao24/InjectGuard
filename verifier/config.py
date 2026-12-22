@@ -26,6 +26,9 @@ class Config:
     recapture_model: str = field(default_factory=lambda: _env("RECAPTURE_MODEL", "verifier/models/recapture_lr.json"))
     boundary_model: str = field(default_factory=lambda: _env("BOUNDARY_MODEL", "verifier/models/boundary_lr.json"))
     compression_model: str = field(default_factory=lambda: _env("COMPRESSION_MODEL", "verifier/models/compression_lr.json"))
+    # Per-device calibration profile. Empty means the artifact check falls back to
+    # the global model, which is the path the earlier results were measured on.
+    profile_path: str = field(default_factory=lambda: _env("DEVICE_PROFILE", ""))
     work_dir: str = field(default_factory=lambda: _env("VERIFIER_WORK_DIR", "/tmp/sbc-verify"))
     frame_fps: float = field(default_factory=lambda: float(_env("FRAME_FPS", "12")))
     # Fixed decision thresholds used when no calibration file exists. They are

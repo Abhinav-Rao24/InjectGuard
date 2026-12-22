@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "kind": "device_profile",
+ "created_at": "2026-12-22T13:41:23+00:00",
+ "device": {
+  "label": "chromium file-backed capture device"
+ },
+ "lighting": {
+  "label": "corpus clips, uncontrolled"
+ },
+ "features": [
+  "hf_ratio",
+  "blockiness",
+  "chroma_var",
+  "noise_residual",
+  "edge_density",
+  "temporal_noise"
+ ],
+ "mean": [
+  0.877418,
+  1.016866,
+  0.433846,
+  0.012394,
+  0.062462,
+  0.004063
+ ],
+ "noise_floor": [
+  0.362651,
+  0.037819,
+  0.205456,
+  0.004114,
+  0.015466,
+  0.000532
+ ],
+ "scale": [
+  0.362651,
+  0.05,
+  0.205456,
+  0.004114,
+  0.015466,
+  0.001
+ ],
+ "ref_luma": 71.925,
+ "d_ref": 1.8669,
+ "d_sigma": 0.25,
+ "samples": {
+  "clips": 12,
+  "frames": 480,
+  "clip_sha256": [
+   "real_1.mp4:57705f0a4b83b13c",
+   "real_102.mp4:445f4c874bc99a6a",
+   "real_103.mp4:a4a2ce79e8a2f8c8",
+   "real_105.mp4:175cd4ed571ffd66",
+   "real_106.mp4:8718f7c6ed7438b0",
+   "real_109.mp4:319676c523c386f1",
+   "real_111.mp4:52bb4f40845d6b34",
+   "real_113.mp4:815fc0c0665ced50",
+   "real_114.mp4:1b0e8bb3b9d989b3",
+   "real_118.mp4:4fa767f45caa1efa",
+   "real_119.mp4:88136af9872ecf92",
+   "real_120.mp4:30ca8122e5766099"
+  ]
+ },
+ "provenance": {
+  "created_at": "2026-12-22T13:41:23+00:00",
+  "command": "tools/build_profile.py --split train --out verifier/models/device_profile.json --device chromium file-backed capture device --lighting corpus clips, uncontrolled --limit 12",
+  "commit": "51d6cb9",
+  "split": "train",
+  "clips": [
+   "real_1.mp4",
+   "real_102.mp4",
+   "real_103.mp4",
+   "real_105.mp4",
+   "real_106.mp4",
+   "real_109.mp4",
+   "real_111.mp4",
+   "real_113.mp4",
+   "real_114.mp4",
+   "real_118.mp4",
+   "real_119.mp4",
+   "real_120.mp4"
+  ],
+  "frames": 480,
+  "fps": 12.0,
+  "id": "dev-20261222T134124Z"
+ }
+}
