@@ -122,10 +122,11 @@ export default function App() {
   return (
     <main>
       <header>
-        <h1>Session-bound capture</h1>
+        <h1>InjectGuard</h1>
         <p className="sub">
-          A server-signed, single-use challenge bound to this capture session. Speak the phrase, and the
-          verifier checks the audio, the mouth, the pipeline and the artifact together.
+          Session-bound capture. A server-signed, single-use challenge tied to this capture session: say
+          what the challenge asks for, and the verifier checks the audio, the mouth, the pipeline and the
+          artifact together.
         </p>
       </header>
 
