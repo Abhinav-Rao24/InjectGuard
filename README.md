@@ -444,6 +444,11 @@ services authenticate to each other with the generated token. The static client 
 redundant for that path; it exists for hosting the UI on its own domain, or on
 GitHub Pages.
 
+These three services run on Render's free tier, so they sleep when nobody is using
+them. The first request after a quiet period can take up to a minute and may return
+a 503 while the instance wakes. Reload and it comes up. Nothing is broken; that is
+the free tier.
+
 ### Environment variables
 
 Only one value is a secret. Everything else is a URL or a tuning knob.
