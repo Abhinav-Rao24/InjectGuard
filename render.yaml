@@ -4,10 +4,11 @@
 # reads this file, builds both images and the static site, and wires the shared
 # token between the two services. Nothing else is required.
 #
-# Costs, at the time of writing (render.com/pricing): the free plan is $0 for web
-# services and static sites. The verifier is on the 0.5 CPU / 512 MB plan at $7 a
-# month because video decoding on 0.1 CPU makes a verification take about a
-# minute; set `plan: free` on it to try it for nothing.
+# Everything here runs on the free plan, so the deployment costs nothing. The
+# verifier is the compromise: 512 MB is enough for it (it peaks around 250 MB) but
+# 0.1 CPU makes a verification take about a minute instead of about five seconds.
+# The 0.5 CPU plan at $7 a month is what to buy when the wait stops being
+# acceptable; nothing else in this file needs to change.
 services:
   # 1. Challenge service. Serves the API and the built capture client from the
   #    same origin, so the browser needs no cross-origin configuration.
@@ -44,7 +45,7 @@ services:
     runtime: docker
     dockerfilePath: ./verifier/Dockerfile
     dockerContext: .
-    plan: 0.5c-512mb
+    plan: free
     healthCheckPath: /v1/health
     envVars:
       - key: CHALLENGE_BASE
